@@ -1,0 +1,13 @@
+{
+  "name": "زروق",
+  "short_name": "زروق",
+  "description": "أوراد وكتب الشيخ أحمد زروق الفاسي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#f7f3ea",
+  "icons": []
+}
