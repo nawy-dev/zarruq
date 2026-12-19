@@ -137,6 +137,86 @@ AWRAD_CURATED = [
     },
 ]
 
+# ---------------------------------------------------------------------------
+# خريطة الربط بين مداخل الأوراد وكتبها/شروحها في المكتبة
+# (قرار المستخدم 2026-12-19: الأوراد نصوصها، وشروحها في الكتب مربوطة بها).
+# المفتاح معرّف مدخل الورد، والقيمة قائمة (رقم الكتاب في الجرد، وصف
+# الرابط كما يظهر للقارئ). لا رابط إلا لكتاب موجود فعلًا في الجرد؛
+# يتحقق المولّد من ذلك ويتخطى أي رقم غير موجود مع تحذير.
+# التوثيق الكامل ومن لم يجد شرحًا في content/awrad/AWRAD-SOURCE.md.
+# ---------------------------------------------------------------------------
+AWRAD_BOOK_LINKS = {
+    # الوظيفة: كتابها سفينة النجا (7)، وشرحاها: الفوائد اللطيفة
+    # للسجاعي مطبوعًا (8) ومخطوطًا (53)، والأنوار السنية مخطوطًا (66).
+    "adhkar-as-sabah-wa-al-masa": [
+        (7, "كتابها"), (8, "شرحها"), (53, "شرحها — نسخة مخطوطة"),
+        (66, "شرحها — مخطوط"),
+    ],
+    # حزب البحر: شرحاه بتحقيق حمادي (23 و22)، وطبعة المزيدي (24)
+    # ومخطوط الشرح (73) للمقابلة.
+    "hizb-al-bahr": [
+        (23, "شرحه"), (22, "شرحه الصغير"), (24, "شرحه — طبعة أخرى"),
+        (73, "شرحه — مخطوط"),
+    ],
+    # حزب البر: كتابه الحزب الكبير بتحقيق حمادي (25)؛ لا شرح له في المكتبة.
+    "hizb-al-barr": [(25, "كتابه")],
+    # المناجاة: شرحاها بتحقيق حمادي (42 مصدر المتن، و21)؛
+    # رقم 47 نسخة مكررة من 21 فلا تُربط.
+    "al-munajat-al-ataiyya": [(42, "شرحها"), (21, "شرحها")],
+    # البائية: كتابها في المكتبة (46).
+    "al-baiyya-fi-shamail": [(46, "كتابها")],
+    # الحفيظة والرسالة وأذكار بعد الصلاة: كلها من سفينة النجا (7).
+    "hafizat-ash-shaykh-zarruq": [(7, "من سفينة النجا")],
+    "risalat-ash-shaykh-zarruq": [(7, "من سفينة النجا")],
+    "bad-as-salah": [(7, "من سفينة النجا")],
+    # عمل اليوم والليلة (معلّق) وورد الإمام النووي: لا كتاب/شرح
+    # مخصص لهما في الجرد، فلا رابط مخترعًا.
+}
+
+# ---------------------------------------------------------------------------
+# الكتب الجاهزة للقراءة — قائمة صريحة برقم الجرد.
+# الخطة والعرض في content/books/CONVERSION-PLAN.md. لا يدخل كتاب هنا
+# إلا بفصول موجودة فعلًا على القرص؛ مقدمات المحققين خارج متن القراءة.
+# title_vocalized: العنوان مشكولًا كما ثبت من الغلاف/المتن، أو فارغ.
+# ---------------------------------------------------------------------------
+BOOKS_READY = {
+    7: {
+        "title_vocalized": "سَفِينَةُ النَّجَا لِمَنْ إِلَى اللهِ الْتَجَأ",
+        "chapters": [
+            ("رسالة الشيخ إلى عبد العزيز المغراوي وعبد الملك بن سعيد",
+             "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md"),
+            ("متن الوظيفة الزروقية",
+             "content/awrad/safinat-an-naja/03-al-wazifa.md"),
+            ("حفيظة الشيخ زروق",
+             "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md"),
+        ],
+    },
+    46: {
+        "title_vocalized": "الْبَائِيَّةُ فِي الشَّمَائِلِ الْمُحَمَّدِيَّةِ",
+        "chapters": [
+            ("متن البائية",
+             "content/books/al-baiyya-fi-shamail/al-baiyya.md"),
+        ],
+    },
+    44: {
+        "title_vocalized": "تَحْقِيقُ الأُصُولِ",
+        "chapters": [
+            ("الأصول الخمسة",
+             "content/books/tahqiq-al-usul/01-al-usul-al-khamsa.md"),
+            ("الأول: عالم النفس",
+             "content/books/tahqiq-al-usul/02-alam-an-nafs.md"),
+            ("الثاني: عالم الخلق",
+             "content/books/tahqiq-al-usul/03-alam-al-khalq.md"),
+            ("الثالث: عالم الدنيا",
+             "content/books/tahqiq-al-usul/04-alam-ad-dunya.md"),
+            ("الرابع: الشيطان",
+             "content/books/tahqiq-al-usul/05-ash-shaytan.md"),
+            ("الخامس: في معاملة الحق",
+             "content/books/tahqiq-al-usul/06-muamalat-al-haqq.md"),
+        ],
+    },
+}
+
 # مسارات ممنوعة من الفهرس إطلاقًا: جهاز الفروق، مقدمات المحققين، المراجع.
 FORBIDDEN_MARKERS = ("muqabala", "muqaddima", "content/reference/")
 
@@ -217,9 +297,39 @@ def build_sheikh():
 #          صفحات | نوع الملف | التصنيف | تحقيق نزار حمادي | الأولوية
 # ---------------------------------------------------------------------------
 def book_status(book_id, priority):
-    if book_id == 7:  # سفينة النجا — الوحيدة الجاهزة للقراءة
+    if book_id in BOOKS_READY:
         return "جاهز للقراءة"
     return "في المكتبة"
+
+
+def attach_reading(books):
+    """يرفق بكل كتاب جاهز فصوله للقراءة، ويتحقق من وجود ملفاتها.
+
+    كتاب ناقص فصلٌ من فصوله يعود «في المكتبة» بتحذير، فلا زر قراءة
+    يقود إلى ملف غائب.
+    """
+    for book in books:
+        ready = BOOKS_READY.get(book["id"])
+        if not ready:
+            continue
+        chapters = []
+        for title, rel in ready["chapters"]:
+            if any(marker in rel for marker in FORBIDDEN_MARKERS):
+                warn(f"كتاب {book['id']}: فصل بمسار ممنوع ({rel})")
+                chapters = None
+                break
+            if not (ROOT / rel).is_file():
+                warn(f"كتاب {book['id']}: ملف الفصل غير موجود ({rel})")
+                chapters = None
+                break
+            chapters.append({"title": title, "file": rel})
+        if chapters:
+            book["reading"] = {
+                "title_vocalized": ready.get("title_vocalized", ""),
+                "chapters": chapters,
+            }
+        else:
+            book["status"] = "في المكتبة"
 
 
 def parse_inventory():
@@ -271,12 +381,42 @@ def parse_inventory():
 
 
 # ---------------------------------------------------------------------------
+def link_awrad_and_books(awrad, books):
+    """يربط كل ورد بكتابه/شرحه في المكتبة، وكل كتاب شارح بنص ورده.
+
+    يضيف لمدخل الورد books: [{id, title, label}] وللكتاب
+    awrad: [{id, title}]، ولا يربط إلا ما هو موجود فعلًا في الطرفين.
+    """
+    books_by_id = {b["id"]: b for b in books}
+    awrad_ids = {a["id"] for a in awrad}
+    for entry in awrad:
+        links = []
+        for book_id, label in AWRAD_BOOK_LINKS.get(entry["id"], []):
+            book = books_by_id.get(book_id)
+            if book is None:
+                warn(f"ربط «{entry['title']}»: الكتاب رقم {book_id} غير موجود في الجرد")
+                continue
+            links.append({"id": book_id, "title": book["title"], "label": label})
+            book.setdefault("awrad", [])
+            if not any(w["id"] == entry["id"] for w in book["awrad"]):
+                book["awrad"].append({"id": entry["id"], "title": entry["title"]})
+        if links:
+            entry["books"] = links
+    for wird_id in AWRAD_BOOK_LINKS:
+        if wird_id not in awrad_ids:
+            warn(f"خريطة الربط: مدخل الورد «{wird_id}» غير موجود في الفهرس")
+
+
 def main():
     awrad_books = discover_awrad_books()
+    awrad = build_awrad(awrad_books)
+    books = parse_inventory()
+    attach_reading(books)
+    link_awrad_and_books(awrad, books)
     index = {
         "generated": date.today().isoformat(),
-        "awrad": build_awrad(awrad_books),
-        "books": parse_inventory(),
+        "awrad": awrad,
+        "books": books,
         "sheikh": build_sheikh(),
     }
     OUTPUT.write_text(

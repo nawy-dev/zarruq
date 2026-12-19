@@ -101,6 +101,40 @@ html[data-theme="dark"] .hero .go{color:#10231b}
 .chip.active{background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700}
 html[data-theme="dark"] .chip.active{color:#10231b}
 .book-row .meta{color:var(--muted); font-size:13.5px; margin-top:4px; line-height:1.8}
+.book-row.focused{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft)}
+
+/* ربط الأوراد بكتبها وشروحها في المكتبة */
+.awrad-card{cursor:default}
+.awrad-card:active{transform:none}
+.awrad-open{
+  display:block; width:100%; text-align:right; cursor:pointer; font:inherit; color:inherit;
+  background:none; border:0; padding:0;
+}
+.awrad-open .t{display:block; font-size:21px; font-weight:700; line-height:1.6}
+.awrad-open .s{display:block; color:var(--muted); font-size:14.5px; margin-top:2px; line-height:1.7}
+.lib-row{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px;
+  margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);
+  color:var(--muted); font-size:14px; line-height:1.8;
+}
+.lib-link{
+  font:inherit; font-size:14px; font-weight:600; color:var(--accent);
+  background:none; border:0; padding:0; cursor:pointer; text-align:right;
+}
+.lib-link:hover{text-decoration:underline}
+.reader-lib{
+  margin:18px 0 6px; padding:18px 20px; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--radius);
+}
+.reader-lib h3{margin:0 0 8px; font-size:17px; color:var(--accent)}
+.reader-lib-link{
+  display:block; width:100%; text-align:right; cursor:pointer; font:inherit; color:inherit;
+  background:none; border:0; border-top:1px dashed var(--line); padding:10px 0;
+}
+.reader-lib-link:first-of-type{border-top:0}
+.rl-label{display:block; color:var(--gold); font-size:13.5px; font-weight:700}
+.rl-title{display:block; font-size:16.5px; line-height:1.8}
+.reader-lib-link:hover .rl-title{color:var(--accent)}
 .empty-note{text-align:center; color:var(--muted); padding:44px 20px; font-size:16px}
 
 /* القارئ */
@@ -315,4 +349,52 @@ html[data-theme="dark"] .wird-card{background:linear-gradient(165deg,#24493b,#18
   .he-ic svg{width:26px;height:26px}
   .he-t{font-size:14.5px}
   .he-s{font-size:11px}
+}
+
+/* صفحة الكتاب وقارئه */
+.book-head{
+  position:relative;text-align:center;margin:4px 0 20px;
+  padding:44px 26px 30px;border-radius:150px 150px 26px 26px;
+  border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+  outline:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+  outline-offset:-11px;
+  background:
+    radial-gradient(115% 85% at 50% 0%,var(--accent-soft) 0%,transparent 60%),
+    linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--surface2) 55%,var(--surface)) 100%);
+  box-shadow:0 10px 28px rgba(43,38,32,.07);
+}
+html[data-theme="dark"] .book-head{box-shadow:none}
+.book-name{
+  font-family:var(--font-naskh);font-size:42px;font-weight:700;
+  line-height:1.9;margin:0;color:var(--accent);
+}
+.book-meta{color:var(--muted);font-size:15px;line-height:2;margin:4px 0 0}
+.book-badges{margin:12px 0 0}
+.book-wird{cursor:default}
+.book-start{
+  display:block;width:100%;font:inherit;font-size:19px;font-weight:700;
+  background:var(--accent);color:#fff;border:0;border-radius:999px;
+  padding:15px 30px;cursor:pointer;margin:0 0 22px;
+  box-shadow:0 8px 22px rgba(31,92,77,.20);
+}
+html[data-theme="dark"] .book-start{color:#10231b;box-shadow:none}
+.book-start:active{transform:scale(.98)}
+.book-chapters-title{font-size:18px;margin:0 0 12px;color:var(--accent)}
+.book-chapters{display:flex;flex-direction:column;gap:10px}
+.chapter-row{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:right;
+  font:inherit;color:inherit;cursor:pointer;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;
+}
+.chapter-row:active{transform:scale(.995)}
+.chapter-row.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ch-num{
+  flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);
+  color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.ch-title{flex:1;font-family:var(--font-naskh);font-size:21px;font-weight:600;line-height:1.8}
+.toc a.toc-current{color:var(--accent);font-weight:700}
+@media (max-width:520px){
+  .book-name{font-size:34px}
+  .book-head{padding:36px 18px 26px;border-radius:120px 120px 24px 24px}
 }

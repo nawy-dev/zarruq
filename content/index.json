@@ -9,7 +9,29 @@
       "file": "content/awrad/safinat-an-naja/03-al-wazifa.md",
       "source": "",
       "doneId": "adhkar-as-sabah-wa-al-masa",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 7,
+          "title": "سفينة النجا (الوظيفة الزروقية)",
+          "label": "كتابها"
+        },
+        {
+          "id": 8,
+          "title": "شرح وظيفة سيدي أحمد زروق، المسمى الفوائد اللطيفة في شرح ألفاظ الوظيفة",
+          "label": "شرحها"
+        },
+        {
+          "id": 53,
+          "title": "الفوائد اللطيفة في شرح الوظيفة الزروقية — مخطوط رقم 5452، كُتبت سنة 1189هـ تقريبًا",
+          "label": "شرحها — نسخة مخطوطة"
+        },
+        {
+          "id": 66,
+          "title": "الأنوار السنية على الوظيفة الزروقية — مخطوط ضمن مجموع، كُتب في القرن الثالث عشر الهجري تقديرًا (وفي المجموع لامية الزقاق)",
+          "label": "شرحها — مخطوط"
+        }
+      ]
     },
     {
       "id": "amal-al-yawm-wa-al-layla",
@@ -25,7 +47,29 @@
       "subtitle": "للإمام أبي الحسن الشاذلي",
       "file": "content/awrad/hizb-al-bahr/hizb-al-bahr.md",
       "source": "المصدر: أدعية الإمام الشاذلي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 23,
+          "title": "مفاتيح العز والنصر في التنبيه على ما يتعلق بحزب البحر",
+          "label": "شرحه"
+        },
+        {
+          "id": 22,
+          "title": "الشرح الصغير على حزب البحر",
+          "label": "شرحه الصغير"
+        },
+        {
+          "id": 24,
+          "title": "شرح حزب البحر، المسمى مفاتيح العز والنصر",
+          "label": "شرحه — طبعة أخرى"
+        },
+        {
+          "id": 73,
+          "title": "شرح حزب البحر — مخطوط",
+          "label": "شرحه — مخطوط"
+        }
+      ]
     },
     {
       "id": "hizb-al-barr",
@@ -34,7 +78,14 @@
       "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
       "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
       "source": "المصدر: الحزب الكبير، تحقيق نزار حمادي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 25,
+          "title": "الحزب الكبير",
+          "label": "كتابه"
+        }
+      ]
     },
     {
       "id": "wird-al-imam-an-nawawi",
@@ -52,7 +103,19 @@
       "subtitle": "لابن عطاء الله السكندري، كما أثبتها في شرحه عليها",
       "file": "content/awrad/al-munajat-al-ataiyya/al-munajat.md",
       "source": "المصدر: شرح المناجاة العطائية، تحقيق نزار حمادي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 42,
+          "title": "شرح المناجاة العطائية (2)",
+          "label": "شرحها"
+        },
+        {
+          "id": 21,
+          "title": "شرح المناجاة العطائية (3)",
+          "label": "شرحها"
+        }
+      ]
     },
     {
       "id": "al-baiyya-fi-shamail",
@@ -61,7 +124,14 @@
       "subtitle": "قصيدة في مدح النبي ﷺ",
       "file": "content/awrad/al-baiyya/al-baiyya.md",
       "source": "المصدر: البائية في الشمائل المحمدية، تحقيق نزار حمادي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 46,
+          "title": "البائية في الشمائل المحمدية",
+          "label": "كتابها"
+        }
+      ]
     },
     {
       "id": "hafizat-ash-shaykh-zarruq",
@@ -70,7 +140,14 @@
       "subtitle": "",
       "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md",
       "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 7,
+          "title": "سفينة النجا (الوظيفة الزروقية)",
+          "label": "من سفينة النجا"
+        }
+      ]
     },
     {
       "id": "risalat-ash-shaykh-zarruq",
@@ -79,7 +156,14 @@
       "subtitle": "الوصايا الخمس",
       "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md",
       "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 7,
+          "title": "سفينة النجا (الوظيفة الزروقية)",
+          "label": "من سفينة النجا"
+        }
+      ]
     },
     {
       "id": "bad-as-salah",
@@ -89,7 +173,14 @@
       "file": "content/adhkar/bad-as-salah.md",
       "source": "المصدر: الوظيفة الزروقية",
       "doneId": "bad-as-salah",
-      "draft": true
+      "draft": true,
+      "books": [
+        {
+          "id": 7,
+          "title": "سفينة النجا (الوظيفة الزروقية)",
+          "label": "من سفينة النجا"
+        }
+      ]
     }
   ],
   "books": [
@@ -175,7 +266,42 @@
       "pages_label": "40 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "جاهز للقراءة"
+      "status": "جاهز للقراءة",
+      "reading": {
+        "title_vocalized": "سَفِينَةُ النَّجَا لِمَنْ إِلَى اللهِ الْتَجَأ",
+        "chapters": [
+          {
+            "title": "رسالة الشيخ إلى عبد العزيز المغراوي وعبد الملك بن سعيد",
+            "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md"
+          },
+          {
+            "title": "متن الوظيفة الزروقية",
+            "file": "content/awrad/safinat-an-naja/03-al-wazifa.md"
+          },
+          {
+            "title": "حفيظة الشيخ زروق",
+            "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md"
+          }
+        ]
+      },
+      "awrad": [
+        {
+          "id": "adhkar-as-sabah-wa-al-masa",
+          "title": "أذكار الصباح والمساء (الوظيفة الزروقية)"
+        },
+        {
+          "id": "hafizat-ash-shaykh-zarruq",
+          "title": "حفيظة الشيخ زروق"
+        },
+        {
+          "id": "risalat-ash-shaykh-zarruq",
+          "title": "رسالة الشيخ زروق"
+        },
+        {
+          "id": "bad-as-salah",
+          "title": "أذكار بعد الصلاة"
+        }
+      ]
     },
     {
       "id": 8,
@@ -187,7 +313,13 @@
       "pages_label": "101 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "adhkar-as-sabah-wa-al-masa",
+          "title": "أذكار الصباح والمساء (الوظيفة الزروقية)"
+        }
+      ]
     },
     {
       "id": 9,
@@ -343,7 +475,13 @@
       "pages_label": "30 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "al-munajat-al-ataiyya",
+          "title": "المناجاة العطائية"
+        }
+      ]
     },
     {
       "id": 22,
@@ -355,7 +493,13 @@
       "pages_label": "108 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "hizb-al-bahr",
+          "title": "حزب البحر"
+        }
+      ]
     },
     {
       "id": 23,
@@ -367,7 +511,13 @@
       "pages_label": "158 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "hizb-al-bahr",
+          "title": "حزب البحر"
+        }
+      ]
     },
     {
       "id": 24,
@@ -379,7 +529,13 @@
       "pages_label": "98 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "hizb-al-bahr",
+          "title": "حزب البحر"
+        }
+      ]
     },
     {
       "id": 25,
@@ -391,7 +547,13 @@
       "pages_label": "36 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "hizb-al-barr",
+          "title": "حزب البر"
+        }
+      ]
     },
     {
       "id": 26,
@@ -595,7 +757,13 @@
       "pages_label": "26 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "al-munajat-al-ataiyya",
+          "title": "المناجاة العطائية"
+        }
+      ]
     },
     {
       "id": 43,
@@ -614,12 +782,41 @@
       "title": "تحقيق الأصول",
       "author": "أحمد زروق",
       "editor": "نزار حمادي",
-      "publisher": "دار الإمام ابن عرفة، تونس، بلا سنة ظاهرة",
+      "publisher": "دار الإمام ابن عرفة، تونس، ط1 1443هـ/2022م",
       "pages": 24,
       "pages_label": "24 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "جاهز للقراءة",
+      "reading": {
+        "title_vocalized": "تَحْقِيقُ الأُصُولِ",
+        "chapters": [
+          {
+            "title": "الأصول الخمسة",
+            "file": "content/books/tahqiq-al-usul/01-al-usul-al-khamsa.md"
+          },
+          {
+            "title": "الأول: عالم النفس",
+            "file": "content/books/tahqiq-al-usul/02-alam-an-nafs.md"
+          },
+          {
+            "title": "الثاني: عالم الخلق",
+            "file": "content/books/tahqiq-al-usul/03-alam-al-khalq.md"
+          },
+          {
+            "title": "الثالث: عالم الدنيا",
+            "file": "content/books/tahqiq-al-usul/04-alam-ad-dunya.md"
+          },
+          {
+            "title": "الرابع: الشيطان",
+            "file": "content/books/tahqiq-al-usul/05-ash-shaytan.md"
+          },
+          {
+            "title": "الخامس: في معاملة الحق",
+            "file": "content/books/tahqiq-al-usul/06-muamalat-al-haqq.md"
+          }
+        ]
+      }
     },
     {
       "id": 45,
@@ -643,7 +840,22 @@
       "pages_label": "6 صفحة",
       "category": "شمائل وشعر",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "جاهز للقراءة",
+      "reading": {
+        "title_vocalized": "الْبَائِيَّةُ فِي الشَّمَائِلِ الْمُحَمَّدِيَّةِ",
+        "chapters": [
+          {
+            "title": "متن البائية",
+            "file": "content/books/al-baiyya-fi-shamail/al-baiyya.md"
+          }
+        ]
+      },
+      "awrad": [
+        {
+          "id": "al-baiyya-fi-shamail",
+          "title": "البائية في الشمائل المحمدية"
+        }
+      ]
     },
     {
       "id": 47,
@@ -727,7 +939,13 @@
       "pages_label": "36 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "adhkar-as-sabah-wa-al-masa",
+          "title": "أذكار الصباح والمساء (الوظيفة الزروقية)"
+        }
+      ]
     },
     {
       "id": 54,
@@ -883,7 +1101,13 @@
       "pages_label": "34 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "adhkar-as-sabah-wa-al-masa",
+          "title": "أذكار الصباح والمساء (الوظيفة الزروقية)"
+        }
+      ]
     },
     {
       "id": 67,
@@ -967,7 +1191,13 @@
       "pages_label": "167 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "awrad": [
+        {
+          "id": "hizb-al-bahr",
+          "title": "حزب البحر"
+        }
+      ]
     }
   ],
   "sheikh": {
