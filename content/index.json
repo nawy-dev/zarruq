@@ -41,6 +41,42 @@
       "status": ""
     },
     {
+      "id": "al-wird-al-yawmi-al-asas",
+      "kind": "read",
+      "title": "الورد اليومي (الأساس)",
+      "subtitle": "",
+      "file": "content/awrad/al-wird-al-yawmi-al-asas/al-wird-al-yawmi-al-asas.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "hizb-al-fath-as-siddiqi",
+      "kind": "read",
+      "title": "حزب الفتح الصديقي",
+      "subtitle": "للسيد عبد الله بن محمد الصديق الغماري",
+      "file": "content/awrad/hizb-al-fath-as-siddiqi/hizb-al-fath-as-siddiqi.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "al-maarif-adh-dhawqiyya",
+      "kind": "read",
+      "title": "المعارف الذوقية في الوظيفة الصديقية",
+      "subtitle": "",
+      "file": "content/awrad/al-maarif-adh-dhawqiyya/al-maarif-adh-dhawqiyya.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "al-musabbaat-al-ashr",
+      "kind": "read",
+      "title": "المسبعات العشر",
+      "subtitle": "",
+      "file": "content/awrad/al-musabbaat-al-ashr/al-musabbaat-al-ashr.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
       "id": "hizb-al-bahr",
       "kind": "read",
       "title": "حزب البحر",
@@ -116,6 +152,60 @@
           "label": "شرحها"
         }
       ]
+    },
+    {
+      "id": "hawatif-al-haqaiq",
+      "kind": "read",
+      "title": "هواتف الحقائق",
+      "subtitle": "للإمام ابن عطاء الله السكندري",
+      "file": "content/awrad/hawatif-al-haqaiq/hawatif-al-haqaiq.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "hizb-an-nasr",
+      "kind": "read",
+      "title": "حزب النصر",
+      "subtitle": "",
+      "file": "content/awrad/hizb-an-nasr/hizb-an-nasr.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "adhkar-as-salah",
+      "kind": "read",
+      "title": "أذكار الصلاة",
+      "subtitle": "للسيد عبد الله الصديق الغماري",
+      "file": "content/awrad/adhkar-as-salah/adhkar-as-salah.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "salawat-mukhtara",
+      "kind": "read",
+      "title": "مجموعة صلوات مختارة على النبي ﷺ",
+      "subtitle": "",
+      "file": "content/awrad/salawat-mukhtara/salawat-mukhtara.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "manzumet-asma-allah-al-husna",
+      "kind": "read",
+      "title": "منظومة أسماء الله الحسنى",
+      "subtitle": "لسيدي أحمد الدردير",
+      "file": "content/awrad/manzumet-asma-allah-al-husna/manzumet-asma-allah-al-husna.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
+    },
+    {
+      "id": "dua-al-istighatha",
+      "kind": "read",
+      "title": "دعاء الاستغاثة",
+      "subtitle": "لسيدي محمد بن ناصر الدرعي",
+      "file": "content/awrad/dua-al-istighatha/dua-al-istighatha.md",
+      "source": "المصدر: الدرر النقية في أوراد الطريقة اليسرية الصديقية الشاذلية",
+      "draft": true
     },
     {
       "id": "al-baiyya-fi-shamail",

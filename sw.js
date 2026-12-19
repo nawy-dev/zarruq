@@ -1,5 +1,5 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v21";
+const CACHE = "zarruq-v22";
 const BOOKS_CACHE = "zarruq-books-pdf"; // كتب حمّلها القارئ بنفسه؛ لا تُحذف بتحديث التطبيق
 const SHELL = ["./", "index.html", "fonts.css", "styles.css", "prayer.js", "app.js",
                "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
