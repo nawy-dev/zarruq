@@ -13,6 +13,13 @@ const store = {
   set(k, v) { try { localStorage.setItem("zarruq:" + k, JSON.stringify(v)); } catch {} },
 };
 
+const todayKey = () => new Date().toISOString().slice(0,10);
+function hijriToday(){
+  try { return new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }
+  catch { return ""; }
+}
+function normAr(s){ return (s||"").replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي"); }
+
 function applyTheme() {
   const t = store.get("theme", null) ||
     (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -113,7 +120,7 @@ async function loadMd(file) {
 }
 
 /* ---------- التنقل ---------- */
-const routes = ["home", "awrad", "adhkar", "books", "sheikh"];
+const routes = ["home", "awrad", "adhkar", "books", "sheikh", "misbaha", "prayer"];
 function setNav(route) {
   document.querySelectorAll(".bottom button").forEach(b =>
     b.classList.toggle("active", b.dataset.route === route));
@@ -138,27 +145,44 @@ async function vHome() {
   const evening = hour >= 16 || hour < 4;
   const dhikrId = evening ? "al-masa" : "as-sabah";
   const dhikr = (idx.adhkar || []).find(d => d.id === dhikrId) || (idx.adhkar || [])[0];
-  const wazifa = (idx.awrad || [])[0];
+  const wazifa = (idx.awrad || []).find(a => a.id === "al-wazifa-al-zarruqiyya");
   const last = store.get("lastRead", null);
+  const done = store.get("done:"+todayKey(), []);
+  const loc = store.get("location", null);
+  let prayerStrip = "";
+  if (loc && window.PrayerTimes) {
+    const nx = PrayerTimes.nextPrayer(new Date(), loc.lat, loc.lng,
+      -new Date().getTimezoneOffset()/60, store.get("method","ummalqura"), store.get("asrFactor",1));
+    if (nx) prayerStrip = `<button class="card prayer-strip" data-go="#/prayer">
+      <div class="t">${esc(nx.nameAr)} ${esc(nx.time)}</div>
+      <div class="s">${esc(loc.name||"")} · مواقيت الصلاة والقبلة</div></button>`;
+  }
   view.innerHTML = `
+    <p class="hijri">${esc(hijriToday())}</p>
     <div class="hero">
       <div class="when">${evening ? "ورد المساء" : "ورد الصباح"}</div>
       <div class="t">${dhikr ? esc(dhikr.title) : "الوظيفة الزروقية"}</div>
-      <div class="s">من أذكار الشيخ أحمد زروق في وظيفته</div>
-      <button class="go" id="heroGo">ابدأ الورد</button>
+      <div class="s">الوظيفة الزروقية كاملة بصيغة ${evening ? "المساء" : "الصباح"}</div>
+      <button class="go" id="heroGo">${done.includes(dhikrId) ? "أعد الورد" : "ابدأ الورد"}</button>
+      ${done.length ? `<div class="today-done">أتممت اليوم: ${done.map(id=>esc(((idx.adhkar||[]).find(d=>d.id===id)||{}).title||id)).join("، ")}</div>` : ""}
     </div>
+    ${prayerStrip}
     ${last ? `<button class="card" id="continueCard">
       <div class="t">أكمل القراءة</div>
       <div class="s">${esc(last.title)}</div></button>` : ""}
     <div class="grid2">
       <button class="tile" data-go="#/awrad"><span class="ic">☰</span>
-        <span class="t">الأوراد</span><div class="s">الوظيفة والحفيظة وحزب البحر</div></button>
+        <span class="t">الأوراد</span><div class="s">الوظيفة وحزب البحر وحزب البر والمناجاة</div></button>
       <button class="tile" data-go="#/adhkar"><span class="ic">◉</span>
-        <span class="t">الأذكار</span><div class="s">الصباح والمساء وبعد الصلاة</div></button>
+        <span class="t">الأذكار</span><div class="s">الوظيفة صباحًا ومساءً، وبعد الصلاة</div></button>
       <button class="tile" data-go="#/books"><span class="ic">▤</span>
         <span class="t">الكتب</span><div class="s">عقيدة وحديث وفقه وتصوف</div></button>
       <button class="tile" data-go="#/sheikh"><span class="ic">✦</span>
-        <span class="t">الشيخ</span><div class="s">ترجمة الشيخ أحمد زروق</div></button>
+        <span class="t">الشيخ</span><div class="s">ترجمة الشيخ وسنده</div></button>
+      <button class="tile" data-go="#/misbaha"><span class="ic">◍</span>
+        <span class="t">المسبحة</span><div class="s">عدّاد حر للذكر</div></button>
+      <button class="tile" data-go="#/prayer"><span class="ic">☼</span>
+        <span class="t">المواقيت</span><div class="s">مواقيت الصلاة والقبلة</div></button>
     </div>`;
   $("#heroGo").addEventListener("click", () =>
     go(dhikr ? "#/adhkar/" + dhikr.id : readHash(wazifa)));
@@ -173,15 +197,48 @@ async function vHome() {
 async function vAwrad() {
   setNav("awrad");
   const idx = await loadIndex();
-  view.innerHTML = `<h2 class="page-title">الأوراد</h2>
-    <p class="page-sub">تُقرأ صباحًا ومساءً</p>` +
-    (idx.awrad || []).map((a, i) => `
+  const awrad = idx.awrad || [];
+  const done = store.get("done:"+todayKey(), []);
+  const cardHtml = (a, i) => {
+    const draft = a.draft ? '<span class="badge draft">مسودة للمراجعة</span>' : "";
+    if (a.kind === "session") return `
+      <div class="card">
+        <div class="t">${esc(a.title)}${draft}</div>
+        <div class="s">${esc(a.subtitle || "")}</div>
+        <div class="session-btns">
+          <button class="tool-btn" data-session="as-sabah">ورد الصباح${done.includes("as-sabah") ? " ✓" : ""}</button>
+          <button class="tool-btn" data-session="al-masa">ورد المساء${done.includes("al-masa") ? " ✓" : ""}</button>
+        </div>
+      </div>`;
+    if (a.kind === "pending") return `
+      <div class="card pending">
+        <div class="t">${esc(a.title)}<span class="badge">${esc(a.status || "قيد الإعداد")}</span></div>
+        <div class="s">${esc(a.subtitle || "")}</div>
+      </div>`;
+    return `
       <button class="card" data-i="${i}">
-        <div class="t">${esc(a.title)}${a.draft ? '<span class="badge draft">مسودة للمراجعة</span>' : ""}</div>
+        <div class="t">${esc(a.title)}${draft}</div>
         <div class="s">${esc(a.subtitle || a.source || "")}</div>
-      </button>`).join("");
-  view.querySelectorAll("[data-i]").forEach(b =>
-    b.addEventListener("click", () => go(readHash(idx.awrad[+b.dataset.i]))));
+      </button>`;
+  };
+  const listHtml = q => {
+    const rows = awrad.map((a,i)=>[a,i]).filter(([a]) =>
+      !q || normAr(a.title+" "+(a.subtitle||"")+" "+(a.status||"")).includes(normAr(q)));
+    return rows.length ? rows.map(([a,i]) => cardHtml(a,i)).join("")
+      : `<div class="empty-note">لا ورد بهذا الاسم</div>`;
+  };
+  view.innerHTML = `<h2 class="page-title">الأوراد</h2>
+    <p class="page-sub">أذكار الصباح والمساء هي الوظيفة الزروقية نفسها كاملة</p>
+    <input class="search" id="awradSearch" type="search" placeholder="ابحث في الأوراد…">
+    <div id="awradList">${listHtml("")}</div>`;
+  const bind = () => {
+    view.querySelectorAll("[data-i]").forEach(b =>
+      b.addEventListener("click", () => go(readHash(awrad[+b.dataset.i]))));
+    view.querySelectorAll("[data-session]").forEach(b =>
+      b.addEventListener("click", () => go("#/adhkar/" + b.dataset.session)));
+  };
+  bind();
+  $("#awradSearch").addEventListener("input", e => { $("#awradList").innerHTML = listHtml(e.target.value.trim()); bind(); });
   window.scrollTo(0, 0);
 }
 
@@ -189,18 +246,21 @@ async function vAwrad() {
 async function vAdhkar() {
   setNav("adhkar");
   const idx = await loadIndex();
-  const subs = { "as-sabah": "بعد صلاة الفجر", "al-masa": "بعد صلاة العصر أو المغرب",
+  const subs = { "as-sabah": "الوظيفة كاملة بصيغة الصباح، بعد صلاة الفجر", "al-masa": "الوظيفة كاملة بصيغة المساء، بعد صلاة العصر أو المغرب",
                  "bad-as-salah": "مختارات من الوظيفة الزروقية" };
   view.innerHTML = `<h2 class="page-title">الأذكار</h2>
-    <p class="page-sub">من الوظيفة الزروقية، بعدّاد للتكرار</p>` +
+    <p class="page-sub">ورد الصباح وورد المساء هما الوظيفة الزروقية نفسها كاملة، بعدّاد للتكرار. مسودة للمراجعة</p>` +
     (idx.adhkar || []).map(d => `
       <button class="card" data-id="${d.id}">
-        <div class="t">${esc(d.title)}</div>
+        <div class="t">${esc(d.title)}${store.get("done:"+todayKey(),[]).includes(d.id) ? '<span class="badge ready">أُتمّ اليوم</span>' : ""}</div>
         <div class="s">${esc(subs[d.id] || "")}</div>
-      </button>`).join("") ||
+      </button>`).join("") +
+    `<button class="card" id="misbahaCard"><div class="t">المسبحة</div>
+       <div class="s">عدّاد حر، بأعداد محفوظة على جهازك</div></button>` ||
     `<div class="empty-note">تُجهَّز الآن</div>`;
   view.querySelectorAll("[data-id]").forEach(b =>
     b.addEventListener("click", () => go("#/adhkar/" + b.dataset.id)));
+  const mc = $("#misbahaCard"); if (mc) mc.addEventListener("click", () => go("#/misbaha"));
   window.scrollTo(0, 0);
 }
 
@@ -230,6 +290,8 @@ async function vDhikrSession(id) {
   let pos = 0, count = 0;
   function render() {
     if (pos >= items.length) {
+      const done = store.get("done:"+todayKey(), []);
+      if (!done.includes(id)) { done.push(id); store.set("done:"+todayKey(), done); }
       view.innerHTML = `<div class="dhikr-done">
         <div class="big">تمّ بحمد الله</div>
         <p class="page-sub">${esc(item.title)}</p>
@@ -246,7 +308,7 @@ async function vDhikrSession(id) {
       <div class="dhikr-progress"><i style="width:${(pos / items.length) * 100}%"></i></div>
       <div class="dhikr-card" id="dhikrCard" role="button" aria-label="عدّ">
         <div class="dhikr-text">${inline(it.text)}</div>
-        <div class="dhikr-count"><b>${count}</b> من ${it.target}</div>
+        <div class="dhikr-count"><b>${count}</b> ${it.target === 100 ? "من مئة إلى ألف" : "من " + it.target}</div>
       </div>
       <div class="dhikr-nav">
         <button id="prev" ${pos === 0 ? "disabled" : ""}>السابق</button>
@@ -273,7 +335,7 @@ async function vBooks() {
   const idx = await loadIndex();
   const books = idx.books || [];
   const cats = ["الكل", ...new Set(books.map(b => b.category))];
-  const norm = s => (s || "").replace(/[ً-ٰٟ]/g, "").replace(/[إأآ]/g, "ا").replace(/ة/g, "ه");
+  const norm = normAr;
   function listHtml() {
     const q = norm(bookQuery);
     const rows = books.filter(b =>
@@ -281,7 +343,7 @@ async function vBooks() {
       (!q || norm(b.title + " " + b.author + " " + b.editor).includes(q)));
     if (!rows.length) return `<div class="empty-note">لا كتاب بهذا الاسم</div>`;
     return rows.map(b => `
-      <div class="card book-row">
+      <div class="card book-row ${b.status === "جاهز للقراءة" ? "clickable" : ""}" ${b.status === "جاهز للقراءة" ? 'data-ready="1" role="button"' : ""}>
         <div class="t">${esc(b.title)}
           <span class="badge ${b.status === "جاهز للقراءة" ? "ready" : ""}">${esc(b.status)}</span>
           ${b.hammadi ? '<span class="badge hammadi">تحقيق نزار حمادي</span>' : ""}
@@ -296,7 +358,12 @@ async function vBooks() {
     <div class="chips">${cats.map(c =>
       `<button class="chip ${c === bookCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
     <div id="bookList">${listHtml()}</div>`;
-  $("#bookSearch").addEventListener("input", e => { bookQuery = e.target.value; $("#bookList").innerHTML = listHtml(); });
+  const bindBooks = () => view.querySelectorAll("[data-ready]").forEach(el =>
+    el.addEventListener("click", () => {
+      const w = (idx.awrad||[]).find(a => a.id === "al-wazifa-al-zarruqiyya"); if (w) go(readHash(w));
+    }));
+  bindBooks();
+  $("#bookSearch").addEventListener("input", e => { bookQuery = e.target.value; $("#bookList").innerHTML = listHtml(); bindBooks(); });
   view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
     bookCat = b.dataset.cat; vBooks();
   }));
@@ -308,7 +375,9 @@ async function vSheikh() {
   const idx = await loadIndex();
   if (idx.sheikh && idx.sheikh.file) {
     const md = await loadMd(idx.sheikh.file);
-    view.innerHTML = `<div class="reader">${mdToHtml(md)}</div>`;
+    let sanad = "";
+    try { sanad = mdToHtml(await loadMd("content/sanad.md")); } catch {}
+    view.innerHTML = `<div class="reader">${mdToHtml(md)}${sanad}</div>`;
   } else {
     view.innerHTML = `<h2 class="page-title">الشيخ أحمد زروق</h2>
       <p class="page-sub">أحمد بن أحمد زروق البرنسي الفاسي المالكي (846–899هـ)</p>`;
@@ -345,7 +414,21 @@ async function vReader(params) {
       ${source ? `<div class="src">${esc(source)}</div>` : ""}
       ${draft ? `<span class="draft-note">مسودة للمراجعة</span>` : ""}
     </div>
-    <article class="reader" id="readerBody">${mdToHtml(md)}</article>`;
+    <article class="reader" id="readerBody">${mdToHtml(md)}</article>
+    <div id="readerNav"></div>`;
+  loadIndex().then(idx => {
+    const list = (idx.awrad || []).filter(a => a.kind === "read" && a.file);
+    const i = list.findIndex(a => a.file === file);
+    if (i < 0) return;
+    const prev = list[i-1], next = list[i+1];
+    $("#readerNav").innerHTML = `<div class="dhikr-nav">
+      ${prev ? `<button id="rPrev">› ${esc(prev.title)}</button>` : "<span></span>"}
+      ${next ? `<button id="rNext" class="primary">${esc(next.title)} ‹</button>` : "<span></span>"}
+    </div>`;
+    const rp = $("#rPrev"), rn = $("#rNext");
+    if (rp) rp.addEventListener("click", () => go(readHash(prev)));
+    if (rn) rn.addEventListener("click", () => go(readHash(next)));
+  }).catch(()=>{});
   const body = $("#readerBody");
   // فهرس الفصول من العناوين
   const heads = [...body.querySelectorAll("[data-toc]")];
@@ -413,13 +496,134 @@ async function vReader(params) {
   addEventListener("scroll", scrollSaver, { passive: true });
 }
 
+
+/* ---------- المسبحة ---------- */
+const MISBAHA_DHIKR = ["سُبْحَانَ اللهِ","الْحَمْدُ لِلَّهِ","اللهُ أَكْبَرُ","لَا إِلَهَ إِلَّا اللهُ",
+  "أَسْتَغْفِرُ اللهَ","اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ","سُبْحَانَ اللهِ وَبِحَمْدِهِ"];
+async function vMisbaha() {
+  setNav("adhkar");
+  let dhikr = store.get("misbaha:dhikr", MISBAHA_DHIKR[0]);
+  let target = store.get("misbaha:target", 33);
+  let count = store.get("misbaha:count:"+todayKey(), 0);
+  let total = store.get("misbaha:total", 0);
+  function render() {
+    view.innerHTML = `
+      <h2 class="page-title">المسبحة</h2>
+      <p class="page-sub">اضغط للعدّ، وأعدادك محفوظة على جهازك</p>
+      <div class="chips">${MISBAHA_DHIKR.map(d =>
+        `<button class="chip ${d===dhikr?"active":""}" data-d="${esc(d)}">${esc(d)}</button>`).join("")}</div>
+      <div class="chips">${[33,100,0].map(t =>
+        `<button class="chip ${t===target?"active":""}" data-t="${t}">${t===0?"حر":t}</button>`).join("")}</div>
+      <div class="dhikr-card misbaha-card" id="misbahaTap" role="button" aria-label="عدّ">
+        <div class="dhikr-text">${esc(dhikr)}</div>
+        <div class="misbaha-count">${count}${target?` <span class="of">من ${target}</span>`:""}</div>
+        <div class="dhikr-count">مجموع اليوم ${count} · المجموع الكلي ${total}</div>
+      </div>
+      <div class="dhikr-nav"><button id="misbahaReset">تصفير عدّاد اليوم</button></div>`;
+    view.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{
+      dhikr=b.dataset.d; store.set("misbaha:dhikr",dhikr); render(); }));
+    view.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{
+      target=+b.dataset.t; store.set("misbaha:target",target); render(); }));
+    $("#misbahaTap").addEventListener("click",()=>{
+      count++; total++;
+      store.set("misbaha:count:"+todayKey(),count); store.set("misbaha:total",total);
+      if (target && count % target === 0 && navigator.vibrate) navigator.vibrate(60);
+      render();
+    });
+    $("#misbahaReset").addEventListener("click",()=>{
+      count=0; store.set("misbaha:count:"+todayKey(),0); render(); });
+  }
+  render(); window.scrollTo(0,0);
+}
+
+/* ---------- مواقيت الصلاة والقبلة ---------- */
+const CITIES = [
+  {name:"الرياض",lat:24.7136,lng:46.6753},{name:"مكة المكرمة",lat:21.4225,lng:39.8262},
+  {name:"المدينة المنورة",lat:24.4672,lng:39.6111},{name:"القاهرة",lat:30.0444,lng:31.2357},
+  {name:"مصراتة",lat:32.3754,lng:15.0925},{name:"فاس",lat:34.0181,lng:-5.0078},
+  {name:"القدس",lat:31.7683,lng:35.2137},{name:"دمشق",lat:33.5138,lng:36.2765},
+];
+const METHODS = [["ummalqura","أم القرى"],["mwl","رابطة العالم الإسلامي"],
+  ["egypt","الهيئة المصرية"],["isna","أمريكا الشمالية (إسنا)"]];
+async function vPrayer() {
+  setNav("home");
+  let loc = store.get("location", null);
+  let method = store.get("method","ummalqura");
+  let asr = store.get("asrFactor",1);
+  function render() {
+    let body = "";
+    if (loc && window.PrayerTimes) {
+      const tz = -new Date().getTimezoneOffset()/60;
+      const t = PrayerTimes.compute(new Date(), loc.lat, loc.lng, tz, method, asr);
+      const rows = [["الفجر",t.fajr],["الشروق",t.sunrise],["الضحى",t.duha],["الظهر",t.dhuhr],
+        ["العصر",t.asr],["المغرب",t.maghrib],["العشاء",t.isha],
+        ["منتصف الليل",t.midnight],["الثلث الأخير",t.lastThird]];
+      const nx = PrayerTimes.nextPrayer(new Date(), loc.lat, loc.lng, tz, method, asr);
+      const q = PrayerTimes.qibla(loc.lat, loc.lng);
+      body = `
+        <div class="card prayer-head"><div class="t">${esc(loc.name||"موقعك")}</div>
+          <div class="s">${esc(hijriToday())}${nx?` · التالية: ${esc(nx.nameAr)} ${esc(nx.time)}`:""}</div></div>
+        <div class="card prayer-table">${rows.map(([n,v]) =>
+          `<div class="prow ${nx && nx.nameAr===n ? "next":""}"><span>${n}</span><b>${v||"—"}</b></div>`).join("")}</div>
+        <div class="card qibla"><div class="t">اتجاه القبلة</div>
+          <div class="qibla-arrow" style="transform:rotate(${q}deg)">↑</div>
+          <div class="s">${Math.round(q)}° من الشمال</div></div>
+        <p class="page-sub">حساب فلكي محلي على جهازك، تقريبي في حدود دقائق، ولا يغني عن تقويم مدينتك الرسمي.</p>`;
+    } else {
+      body = `<div class="empty-note">اختر مدينتك أو حدّد موقعك، وتُحسب المواقيت على جهازك دون إنترنت.</div>`;
+    }
+    view.innerHTML = `<h2 class="page-title">مواقيت الصلاة</h2>
+      <p class="page-sub">والقبلة، بحساب محلي هادئ</p>
+      <div class="chips">${CITIES.map((c,i)=>
+        `<button class="chip ${loc&&loc.name===c.name?"active":""}" data-city="${i}">${c.name}</button>`).join("")}</div>
+      <div class="dhikr-nav">
+        <button id="geoBtn">موقعي الحالي</button>
+        <button id="manualBtn">إحداثيات يدوية</button>
+      </div>
+      <div id="manualBox"></div>
+      <div class="chips" style="margin-top:14px">${METHODS.map(([id,n])=>
+        `<button class="chip ${id===method?"active":""}" data-method="${id}">${n}</button>`).join("")}</div>
+      <div class="chips">${[[1,"عصر: ظل مثل"],[2,"عصر: ظل مثلين"]].map(([f,n])=>
+        `<button class="chip ${f===asr?"active":""}" data-asr="${f}">${n}</button>`).join("")}</div>
+      ${body}`;
+    view.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("click",()=>{
+      loc = CITIES[+b.dataset.city]; store.set("location",loc); render(); }));
+    view.querySelectorAll("[data-method]").forEach(b=>b.addEventListener("click",()=>{
+      method=b.dataset.method; store.set("method",method); render(); }));
+    view.querySelectorAll("[data-asr]").forEach(b=>b.addEventListener("click",()=>{
+      asr=+b.dataset.asr; store.set("asrFactor",asr); render(); }));
+    $("#geoBtn").addEventListener("click",()=>{
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(pos=>{
+        loc={name:"موقعك",lat:pos.coords.latitude,lng:pos.coords.longitude};
+        store.set("location",loc); render();
+      },()=>{ $("#manualBox").innerHTML=`<p class="page-sub">تعذّر تحديد الموقع، اختر مدينة أو أدخل إحداثيات.</p>`; });
+    });
+    $("#manualBtn").addEventListener("click",()=>{
+      $("#manualBox").innerHTML=`<div class="manual-loc">
+        <input class="search" id="latIn" inputmode="decimal" placeholder="خط العرض، مثال 24.71">
+        <input class="search" id="lngIn" inputmode="decimal" placeholder="خط الطول، مثال 46.67">
+        <button class="tool-btn" id="locSave">اعتماد</button></div>`;
+      $("#locSave").addEventListener("click",()=>{
+        const lat=parseFloat($("#latIn").value), lng=parseFloat($("#lngIn").value);
+        if (isFinite(lat)&&isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180){
+          loc={name:"إحداثياتك",lat,lng}; store.set("location",loc); render();
+        }
+      });
+    });
+  }
+  render(); window.scrollTo(0,0);
+}
+
 /* ---------- الموجّه ---------- */
 async function route() {
   const hash = location.hash || "#/home";
   const [path, qs] = hash.slice(2).split("?");
   const parts = path.split("/");
   try {
-    if (parts[0] === "awrad") await vAwrad();
+    if (parts[0] === "misbaha") await vMisbaha();
+    else if (parts[0] === "prayer") await vPrayer();
+    else if (parts[0] === "awrad") await vAwrad();
     else if (parts[0] === "adhkar" && parts[1]) await vDhikrSession(parts[1]);
     else if (parts[0] === "adhkar") await vAdhkar();
     else if (parts[0] === "books") await vBooks();

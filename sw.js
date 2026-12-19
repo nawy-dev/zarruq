@@ -1,19 +1,7 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v3";
-const SHELL = ["./", "index.html", "styles.css", "app.js",
-               "manifest.webmanifest", "assets/icon.svg", "content/index.json",
-               "assets/fonts/scheherazade-new-400-arabic.woff2",
-               "assets/fonts/scheherazade-new-400-latin.woff2",
-               "assets/fonts/scheherazade-new-600-arabic.woff2",
-               "assets/fonts/scheherazade-new-600-latin.woff2",
-               "assets/fonts/scheherazade-new-700-arabic.woff2",
-               "assets/fonts/scheherazade-new-700-latin.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-400-latin.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-600-latin.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2",
-               "assets/fonts/ibm-plex-sans-arabic-700-latin.woff2"];
+const CACHE = "zarruq-v6";
+const SHELL = ["./", "index.html", "fonts.css", "styles.css", "prayer.js", "app.js",
+               "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
@@ -24,7 +12,7 @@ self.addEventListener("install", (e) => {
       const files = [
         ...(idx.awrad || []).map(a => a.file),
         ...(idx.adhkar || []).map(d => d.file),
-        ...(idx.sheikh && idx.sheikh.file ? [idx.sheikh.file] : []),
+        ...(idx.sheikh && idx.sheikh.file ? [idx.sheikh.file] : []), "content/sanad.md",
       ].filter(Boolean);
       await Promise.all(files.map(f => cache.add(f).catch(() => {})));
     } catch {}
