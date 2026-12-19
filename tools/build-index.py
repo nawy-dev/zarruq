@@ -9,12 +9,14 @@
 ويكتب content/index.json الذي يقرأه التطبيق.
 
 قواعد ثابتة:
-  - عناصر الأوراد قائمة منتقاة صريحة أدناه (AWRAD_CURATED)؛ لا يُدخل
+  - عناصر تبويب «الأذكار والأوراد» قائمة منتقاة صريحة أدناه
+    (AWRAD_CURATED)؛ لا يُدخل
     جهاز الفروق muqabala.md ولا مقدمات المحققين ولا محتوى reference/
     في الفهرس إطلاقًا.
   - كل عنصر منتقى يُتحقق من وجود ملفه على القرص ومن وجود book.md في
     مجلده؛ إن غاب أحدهما تُخطّي العنصر مع تحذير مطبوع.
-  - أذكار الصباح والمساء وبعد الصلاة تُدخل فقط إن وُجدت ملفاتها في
+  - أذكار الصباح والمساء (الوظيفة كاملة بصيغتيها، نصًا متصلًا) وأذكار
+    بعد الصلاة مداخل في التبويب نفسه، تُدخل فقط إن وُجدت ملفاتها في
     content/adhkar/، وصفحة الشيخ فقط إن وُجد content/sheikh.md.
 
 التشغيل:  python3 tools/build-index.py
@@ -33,16 +35,27 @@ INVENTORY = CONTENT / "inventory.md"
 OUTPUT = CONTENT / "index.json"
 
 # ---------------------------------------------------------------------------
-# الأوراد الجاهزة للقراءة — قائمة منتقاة صريحة.
+# مداخل تبويب «الأذكار والأوراد» — قائمة منتقاة صريحة بترتيب عرضها.
 # file: مسار نسبي من جذر التطبيق. draft=True ما دامت النصوص مسودات مقابلة.
 # ---------------------------------------------------------------------------
 AWRAD_CURATED = [
     {
         "id": "adhkar-as-sabah-wa-al-masa",
-        "kind": "session",
+        "kind": "wird",
         "title": "أذكار الصباح والمساء",
-        "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، بعدّاد للتكرار",
-        "sessions": ["as-sabah", "al-masa"],
+        "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، نصًا متصلًا للقراءة",
+        "forms": [
+            {
+                "id": "as-sabah",
+                "title": "ورد الصباح — الوظيفة الزروقية",
+                "file": "content/adhkar/as-sabah.md",
+            },
+            {
+                "id": "al-masa",
+                "title": "ورد المساء — الوظيفة الزروقية",
+                "file": "content/adhkar/al-masa.md",
+            },
+        ],
         "draft": True,
     },
     {
@@ -67,7 +80,16 @@ AWRAD_CURATED = [
         "title": "حزب البر",
         "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
         "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
-        "source": "من أدعية الإمام الشاذلي",
+        "source": "بعناية نزار حمادي، وحواشيه في نهاية النص",
+        "draft": True,
+    },
+    {
+        "id": "wird-al-imam-an-nawawi",
+        "kind": "read",
+        "title": "ورد الإمام النووي",
+        "subtitle": "للإمام يحيى بن شرف النووي",
+        "file": "content/awrad/wird-al-imam-an-nawawi/wird-al-imam-an-nawawi.md",
+        "source": "من كتاب ورد الإمام النووي بمقدمة الشيخ البوطي، مكتبة الفارابي",
         "draft": True,
     },
     {
@@ -115,28 +137,15 @@ AWRAD_CURATED = [
         "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
         "draft": True,
     },
-]
-
-# أسماء ملفات محتملة لأذكار الصباح والمساء وبعد الصلاة في content/adhkar/
-ADHKAR_EXPECTED = [
-    {
-        "id": "as-sabah",
-        "title": "ورد الصباح — الوظيفة الزروقية",
-        "candidates": ["as-sabah.md", "sabah.md", "morning.md", "adhkar-as-sabah.md"],
-    },
-    {
-        "id": "al-masa",
-        "title": "ورد المساء — الوظيفة الزروقية",
-        "candidates": ["al-masa.md", "masa.md", "evening.md", "adhkar-al-masa.md"],
-    },
     {
         "id": "bad-as-salah",
+        "kind": "read",
         "title": "أذكار بعد الصلاة",
-        "candidates": [
-            "bad-as-salah.md", "baad-as-salah.md",
-            "after-prayer.md",
-            "adhkar-baad-as-salah.md",
-        ],
+        "subtitle": "مختارات من الوظيفة الزروقية",
+        "file": "content/adhkar/bad-as-salah.md",
+        "source": "مختارات من الوظيفة الزروقية",
+        "doneId": "bad-as-salah",
+        "draft": True,
     },
 ]
 
@@ -181,8 +190,22 @@ def build_awrad(awrad_books):
     """العناصر المنتقاة التي ملفاتها موجودة فعلًا ومجلدها له book.md."""
     items = []
     for entry in AWRAD_CURATED:
-        if entry.get("kind") in ("session", "pending"):
+        if entry.get("kind") == "pending":
             items.append(dict(entry))
+            continue
+        if entry.get("kind") == "wird":
+            forms = []
+            for form in entry.get("forms", []):
+                if (ROOT / form["file"]).is_file():
+                    forms.append(dict(form))
+                else:
+                    warn(f"تخطي صيغة «{form['title']}»: الملف غير موجود ({form['file']})")
+            if forms:
+                item = dict(entry)
+                item["forms"] = forms
+                items.append(item)
+            else:
+                warn(f"تخطي «{entry['title']}»: لا صيغة موجودة على القرص")
             continue
         rel = entry["file"]
         if any(marker in rel for marker in FORBIDDEN_MARKERS):
@@ -192,6 +215,9 @@ def build_awrad(awrad_books):
             warn(f"تخطي «{entry['title']}»: الملف غير موجود ({rel})")
             continue
         folder = Path(rel).parent.name
+        if rel.startswith("content/adhkar/"):
+            items.append(dict(entry))
+            continue
         if folder not in awrad_books:
             warn(
                 f"تخطي «{entry['title']}»: لا يوجد book.md في مجلده "
@@ -203,27 +229,8 @@ def build_awrad(awrad_books):
 
 
 # ---------------------------------------------------------------------------
-# الأذكار وصفحة الشيخ — تُدخل فقط إن وُجدت ملفاتها
+# صفحة الشيخ — تُدخل فقط إن وُجد ملفها
 # ---------------------------------------------------------------------------
-def build_adhkar():
-    items = []
-    adhkar_dir = CONTENT / "adhkar"
-    if not adhkar_dir.is_dir():
-        return items
-    for expected in ADHKAR_EXPECTED:
-        for name in expected["candidates"]:
-            if (adhkar_dir / name).is_file():
-                items.append(
-                    {
-                        "id": expected["id"],
-                        "title": expected["title"],
-                        "file": f"content/adhkar/{name}",
-                    }
-                )
-                break
-    return items
-
-
 def build_sheikh():
     if (CONTENT / "sheikh.md").is_file():
         return {"file": "content/sheikh.md"}
@@ -299,7 +306,6 @@ def main():
     index = {
         "generated": date.today().isoformat(),
         "awrad": build_awrad(awrad_books),
-        "adhkar": build_adhkar(),
         "books": parse_inventory(),
         "sheikh": build_sheikh(),
     }
@@ -309,8 +315,7 @@ def main():
     print(f"كُتب {OUTPUT.relative_to(ROOT)}")
     print(f"  مجلدات أوراد فيها book.md: {len(awrad_books)} "
           f"({', '.join(sorted(awrad_books))})")
-    print(f"  مداخل تبويب الأوراد: {len(index['awrad'])}")
-    print(f"  أذكار: {len(index['adhkar'])}")
+    print(f"  مداخل تبويب الأذكار والأوراد: {len(index['awrad'])}")
     print(f"  كتب الجرد: {len(index['books'])}")
     print(f"  صفحة الشيخ: {'موجودة' if index['sheikh'] else 'غير موجودة بعد'}")
 

@@ -42,7 +42,16 @@
       "title": "حزب البر",
       "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
       "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
-      "source": "من أدعية الإمام الشاذلي",
+      "source": "بعناية نزار حمادي، وحواشيه في نهاية النص",
+      "draft": true
+    },
+    {
+      "id": "wird-al-imam-an-nawawi",
+      "kind": "read",
+      "title": "ورد الإمام النووي",
+      "subtitle": "للإمام يحيى بن شرف النووي",
+      "file": "content/awrad/wird-al-imam-an-nawawi/wird-al-imam-an-nawawi.md",
+      "source": "من كتاب ورد الإمام النووي بمقدمة الشيخ البوطي، مكتبة الفارابي",
       "draft": true
     },
     {

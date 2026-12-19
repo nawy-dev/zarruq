@@ -1,5 +1,5 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v8";
+const CACHE = "zarruq-v13";
 const SHELL = ["./", "index.html", "fonts.css", "styles.css", "prayer.js", "app.js",
                "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
 
@@ -10,8 +10,7 @@ self.addEventListener("install", (e) => {
     try {
       const idx = await (await fetch("content/index.json")).json();
       const files = [
-        ...(idx.awrad || []).map(a => a.file),
-        ...(idx.adhkar || []).map(d => d.file),
+        ...(idx.awrad || []).flatMap(a => [a.file, ...(a.forms || []).map(f => f.file)]),
         ...(idx.sheikh && idx.sheikh.file ? [idx.sheikh.file] : []), "content/sanad.md",
       ].filter(Boolean);
       await Promise.all(files.map(f => cache.add(f).catch(() => {})));
