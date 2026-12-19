@@ -45,9 +45,9 @@ AWRAD_CURATED = [
         "id": "adhkar-as-sabah-wa-al-masa",
         "kind": "read",
         "title": "أذكار الصباح والمساء (الوظيفة الزروقية)",
-        "subtitle": "نص حمادي في سفينة النجا كاملًا بحواشيه",
+        "subtitle": "المصدر: سفينة النجا، تحقيق نزار حمادي",
         "file": "content/awrad/safinat-an-naja/03-al-wazifa.md",
-        "source": "من سفينة النجا بعناية نزار حمادي، وحواشيه في نهاية النص",
+        "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
         "doneId": "adhkar-as-sabah-wa-al-masa",
         "draft": True,
     },
@@ -55,8 +55,8 @@ AWRAD_CURATED = [
         "id": "amal-al-yawm-wa-al-layla",
         "kind": "pending",
         "title": "عمل اليوم والليلة",
-        "subtitle": "من كتب الشيخ أحمد زروق",
-        "status": "قيد الإعداد من كتبه",
+        "subtitle": "من كتبه",
+        "status": "",
     },
     {
         "id": "hizb-al-bahr",
@@ -64,7 +64,7 @@ AWRAD_CURATED = [
         "title": "حزب البحر",
         "subtitle": "للإمام أبي الحسن الشاذلي",
         "file": "content/awrad/hizb-al-bahr/hizb-al-bahr.md",
-        "source": "من أدعية الإمام الشاذلي",
+        "source": "المصدر: أدعية الإمام الشاذلي",
         "draft": True,
     },
     {
@@ -73,7 +73,7 @@ AWRAD_CURATED = [
         "title": "حزب البر",
         "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
         "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
-        "source": "بعناية نزار حمادي، وحواشيه في نهاية النص",
+        "source": "المصدر: الحزب الكبير، تحقيق نزار حمادي",
         "draft": True,
     },
     {
@@ -82,25 +82,25 @@ AWRAD_CURATED = [
         "title": "ورد الإمام النووي",
         "subtitle": "للإمام يحيى بن شرف النووي",
         "file": "content/awrad/wird-al-imam-an-nawawi/wird-al-imam-an-nawawi.md",
-        "source": "من كتاب ورد الإمام النووي بمقدمة الشيخ البوطي، مكتبة الفارابي",
+        "source": "المصدر: ورد الإمام النووي، بمقدمة الشيخ البوطي، مكتبة الفارابي",
         "draft": True,
     },
     {
         "id": "al-munajat-al-ataiyya",
         "kind": "read",
         "title": "المناجاة العطائية",
-        "subtitle": "لابن عطاء الله السكندري، كما أثبتها الشيخ زروق في شرحه عليها",
+        "subtitle": "لابن عطاء الله السكندري، كما أثبتها في شرحه عليها",
         "file": "content/awrad/al-munajat-al-ataiyya/al-munajat.md",
-        "source": "من شرح الشيخ زروق عليها بعناية نزار حمادي",
+        "source": "المصدر: شرح المناجاة العطائية، تحقيق نزار حمادي",
         "draft": True,
     },
     {
         "id": "al-baiyya-fi-shamail",
         "kind": "read",
         "title": "البائية في الشمائل المحمدية",
-        "subtitle": "قصيدة الشيخ زروق في مدح النبي ﷺ",
+        "subtitle": "قصيدة في مدح النبي ﷺ",
         "file": "content/awrad/al-baiyya/al-baiyya.md",
-        "source": "بعناية نزار حمادي",
+        "source": "المصدر: البائية في الشمائل المحمدية، تحقيق نزار حمادي",
         "draft": True,
     },
     {
@@ -109,7 +109,7 @@ AWRAD_CURATED = [
         "title": "حفيظة الشيخ زروق",
         "subtitle": "",
         "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md",
-        "source": "من سفينة النجا بعناية نزار حمادي",
+        "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
         "draft": True,
     },
     {
@@ -118,7 +118,7 @@ AWRAD_CURATED = [
         "title": "رسالة الشيخ زروق",
         "subtitle": "الوصايا الخمس",
         "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md",
-        "source": "من سفينة النجا بعناية نزار حمادي",
+        "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
         "draft": True,
     },
     # المتن الموحد (content/awrad/al-wazifa-al-zarruqiyya/) باقٍ في
@@ -130,7 +130,7 @@ AWRAD_CURATED = [
         "title": "أذكار بعد الصلاة",
         "subtitle": "مختارات من الوظيفة الزروقية",
         "file": "content/adhkar/bad-as-salah.md",
-        "source": "مختارات من الوظيفة الزروقية",
+        "source": "المصدر: الوظيفة الزروقية",
         "doneId": "bad-as-salah",
         "draft": True,
     },
@@ -218,11 +218,7 @@ def build_sheikh():
 def book_status(book_id, priority):
     if book_id == 7:  # سفينة النجا — الوحيدة الجاهزة للقراءة
         return "جاهز للقراءة"
-    if priority.startswith("مقابلة") or priority.startswith("مكررة"):
-        return "للمقابلة"
-    if priority.startswith("مرجع"):
-        return "مرجع"
-    return "قيد التحويل"
+    return "في المكتبة"
 
 
 def parse_inventory():

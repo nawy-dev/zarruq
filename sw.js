@@ -1,5 +1,5 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v15";
+const CACHE = "zarruq-v17";
 const SHELL = ["./", "index.html", "fonts.css", "styles.css", "prayer.js", "app.js",
                "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
 

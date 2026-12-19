@@ -26,9 +26,8 @@ button,input,select,textarea{font-family:inherit}
   padding:12px 18px; background:color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
 }
-.brand{display:flex; flex-direction:column; line-height:1.35; flex:1; text-align:center}
-.brand-name{font-size:26px; font-weight:700}
-.brand-sub{font-size:13px; color:var(--muted)}
+.brand{display:flex; align-items:center; justify-content:center; flex:1; text-align:center}
+.brand-name{font-family:var(--font-naskh); font-size:30px; font-weight:700; line-height:1.6; color:var(--accent)}
 .icon-btn{
   border:1px solid var(--line); background:var(--surface); color:var(--text);
   width:44px; height:44px; border-radius:14px; font-size:20px; cursor:pointer; flex:none;
@@ -212,21 +211,54 @@ html[data-theme="dark"] .dhikr-nav button.primary{color:#10231b}
 .wird-done .tool-btn.is-done{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); font-weight:700}
 
 /* الرئيسية على نمط تطبيقات الأوراد */
-.home-head{text-align:center;padding:8px 0 20px}
-.home-orn{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px}
-.home-orn span{display:block;height:1px;width:64px;background:var(--gold);opacity:.65}
-.home-orn i{display:block;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
-.home-name{font-family:var(--font-naskh);font-size:52px;font-weight:700;line-height:1.35;margin:0;color:var(--accent)}
-html[data-theme="dark"] .home-name{color:var(--accent)}
-.home-hijri{margin:2px 0 0;color:var(--gold);font-weight:600;font-size:15.5px}
+/* ترويسة الرئيسية: قوس محراب هادئ بزخرفة هندسية خفيفة */
+.home-head{
+  position:relative;text-align:center;margin:4px 0 22px;
+  padding:40px 26px 30px;border-radius:170px 170px 26px 26px;
+  border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));
+  outline:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+  outline-offset:-11px;
+  background:
+    radial-gradient(115% 85% at 50% 0%,var(--accent-soft) 0%,transparent 60%),
+    radial-gradient(70% 45% at 50% 34%,color-mix(in srgb,var(--gold) 10%,transparent) 0%,transparent 70%),
+    linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--surface2) 55%,var(--surface)) 100%);
+  box-shadow:0 10px 28px rgba(43,38,32,.07),inset 0 0 0 5px color-mix(in srgb,var(--surface) 55%,transparent);
+}
+html[data-theme="dark"] .home-head{box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--surface) 55%,transparent)}
+.home-head::before,.home-head::after{
+  content:"";position:absolute;bottom:18px;width:7px;height:7px;
+  background:var(--gold);transform:rotate(45deg);border-radius:1.5px;opacity:.8;
+}
+.home-head::before{inset-inline-start:20px}
+.home-head::after{inset-inline-end:20px}
+.home-arch{display:flex;justify-content:center;color:var(--gold);margin-bottom:10px}
+.home-medallion{width:54px;height:54px;filter:drop-shadow(0 2px 5px rgba(154,123,63,.25))}
+.home-name{
+  font-family:var(--font-naskh);font-size:72px;font-weight:700;
+  line-height:1.55;margin:0;color:var(--accent);
+  text-shadow:0 1px 0 color-mix(in srgb,var(--gold) 35%,transparent);
+}
+.home-tag{
+  margin:2px 0 0;color:var(--muted);font-family:var(--font-naskh);
+  font-size:21px;font-weight:600;line-height:2;word-spacing:.35em;
+}
+.home-orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:18px 0 14px}
+.home-orn span{display:block;height:1px;width:84px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.8}
+.home-orn span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.home-orn i{display:block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1.5px}
+.home-hijri{
+  display:inline-block;margin:0;color:var(--gold);font-weight:600;font-size:15px;line-height:1.9;
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:999px;padding:3px 22px;background:color-mix(in srgb,var(--surface) 65%,transparent);
+}
 .wird-card{
   background:linear-gradient(165deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 78%,#000) 100%);
-  color:#f6f1e4;border-radius:26px;padding:28px 24px 26px;text-align:center;margin-bottom:16px;
+  color:#f6f1e4;border-radius:26px;padding:32px 26px 30px;text-align:center;margin-bottom:18px;
   box-shadow:0 10px 26px rgba(31,92,77,.20);
 }
 html[data-theme="dark"] .wird-card{background:linear-gradient(165deg,#24493b,#183126);color:#efe7d8;box-shadow:none}
 .wird-label{font-size:13.5px;font-weight:700;letter-spacing:.04em;color:#d9c48f}
-.wird-title{font-family:var(--font-naskh);font-size:31px;font-weight:700;line-height:1.7;margin:4px 0 2px}
+.wird-title{font-family:var(--font-naskh);font-size:31px;font-weight:700;line-height:1.85;margin:6px 0 4px}
 .wird-sub{font-size:14.5px;opacity:.85}
 .wird-go{
   display:inline-block;margin-top:18px;background:#f6f1e4;color:#1f5c4d;border:0;font:inherit;
@@ -246,7 +278,7 @@ html[data-theme="dark"] .wird-card{background:linear-gradient(165deg,#24493b,#18
 .hp-label{font-size:13px;color:var(--muted);font-weight:600}
 .hp-val{font-size:19px;font-weight:700}
 .hp-city{color:var(--muted);font-size:14px}
-.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .home-entry{
   background:var(--surface);border:1px solid var(--line);border-radius:20px;cursor:pointer;
   font:inherit;color:inherit;padding:20px 8px 16px;text-align:center;width:100%;
@@ -271,7 +303,11 @@ html[data-theme="dark"] .wird-card{background:linear-gradient(165deg,#24493b,#18
 .hc-title{font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hc-arrow{font-size:26px;color:var(--muted)}
 @media (max-width:520px){
-  .home-name{font-size:44px}
+  .home-name{font-size:58px}
+  .home-tag{font-size:19px;word-spacing:.25em}
+  .home-head{padding:32px 18px 26px;border-radius:135px 135px 24px 24px}
+  .home-medallion{width:46px;height:46px}
+  .home-orn span{width:60px}
   .wird-title{font-size:27px}
   .home-grid{gap:9px}
   .home-entry{padding:16px 4px 13px;border-radius:17px}
