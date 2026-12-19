@@ -190,14 +190,23 @@ async function vHome() {
       </button>`;
   view.innerHTML = `
     <div class="home-head">
+      <div class="home-arch" aria-hidden="true">
+        <svg class="home-medallion" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="17" y="17" width="30" height="30" rx="3"/>
+          <rect x="17" y="17" width="30" height="30" rx="3" transform="rotate(45 32 32)"/>
+          <circle cx="32" cy="32" r="7.5"/>
+          <circle cx="32" cy="32" r="2.4" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <h1 class="home-name">زَرُّوق</h1>
+      <p class="home-tag">أَوْرَادٌ وَأَذْكَارٌ وَكُتُبٌ</p>
       <div class="home-orn" aria-hidden="true"><span></span><i></i><span></span></div>
-      <h1 class="home-name">زروق</h1>
       <p class="home-hijri">${esc(hijriToday())}</p>
     </div>
     <div class="wird-card">
       <div class="wird-label">ورد اليوم</div>
       <div class="wird-title">${dhikr ? esc(dhikr.title) : "أذكار الصباح والمساء (الوظيفة الزروقية)"}</div>
-      <div class="wird-sub">نص حمادي في سفينة النجا كاملًا بحواشيه</div>
+      <div class="wird-sub">المصدر: سفينة النجا، تحقيق نزار حمادي</div>
       <button class="wird-go" id="heroGo">${done.includes(WAZIFA_ID) ? "أعد الورد" : "ابدأ الورد"}</button>
       ${done.length ? `<div class="today-done">أتممت اليوم: ${done.map(id=>esc(doneTitles[id]||id)).join("، ")}</div>` : ""}
     </div>
@@ -230,15 +239,14 @@ async function vAwrad() {
   const awrad = idx.awrad || [];
   const done = store.get("done:"+todayKey(), []);
   const cardHtml = (a, i) => {
-    const draft = a.draft ? '<span class="badge draft">مسودة للمراجعة</span>' : "";
     if (a.kind === "pending") return `
       <div class="card pending">
-        <div class="t">${esc(a.title)}<span class="badge">${esc(a.status || "قيد الإعداد")}</span></div>
+        <div class="t">${esc(a.title)}${a.status ? `<span class="badge">${esc(a.status)}</span>` : ""}</div>
         <div class="s">${esc(a.subtitle || "")}</div>
       </div>`;
     return `
       <button class="card" data-i="${i}">
-        <div class="t">${esc(a.title)}${draft}${a.doneId && done.includes(a.doneId) ? '<span class="badge ready">أُتمّ اليوم</span>' : ""}</div>
+        <div class="t">${esc(a.title)}${a.doneId && done.includes(a.doneId) ? '<span class="badge ready">أُتمّ اليوم</span>' : ""}</div>
         <div class="s">${esc(a.subtitle || a.source || "")}</div>
       </button>`;
   };
@@ -253,7 +261,6 @@ async function vAwrad() {
     return html || `<div class="empty-note">لا ورد بهذا الاسم</div>`;
   };
   view.innerHTML = `<h2 class="page-title">الأذكار والأوراد</h2>
-    <p class="page-sub">أذكار الصباح والمساء هي الوظيفة الزروقية نفسها كاملة</p>
     <input class="search" id="awradSearch" type="search" placeholder="ابحث في الأذكار والأوراد…">
     <div id="awradList">${listHtml("")}</div>`;
   const bind = () => {
@@ -291,7 +298,6 @@ async function vBooks() {
       </div>`).join("");
   }
   view.innerHTML = `<h2 class="page-title">الكتب</h2>
-    <p class="page-sub">مكتبة الشيخ أحمد زروق — تُحوَّل كتابًا كتابًا إلى قراءة مريحة</p>
     <input class="search" id="bookSearch" type="search" placeholder="ابحث بعنوان الكتاب…" value="${esc(bookQuery)}">
     <div class="chips">${cats.map(c =>
       `<button class="chip ${c === bookCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
@@ -352,7 +358,6 @@ async function vReader(params) {
     <div class="reader-head">
       <h1>${esc(title)}</h1>
       ${source ? `<div class="src">${esc(source)}</div>` : ""}
-      ${draft ? `<span class="draft-note">مسودة للمراجعة</span>` : ""}
     </div>
     <article class="reader" id="readerBody">${mdToHtml(md)}</article>
     ${wirdId ? `<div class="wird-done"><button class="tool-btn" id="wirdDoneBtn"></button></div>` : ""}
