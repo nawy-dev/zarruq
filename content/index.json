@@ -3,12 +3,20 @@
   "awrad": [
     {
       "id": "adhkar-as-sabah-wa-al-masa",
-      "kind": "session",
+      "kind": "wird",
       "title": "أذكار الصباح والمساء",
-      "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، بعدّاد للتكرار",
-      "sessions": [
-        "as-sabah",
-        "al-masa"
+      "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، نصًا متصلًا للقراءة",
+      "forms": [
+        {
+          "id": "as-sabah",
+          "title": "ورد الصباح — الوظيفة الزروقية",
+          "file": "content/adhkar/as-sabah.md"
+        },
+        {
+          "id": "al-masa",
+          "title": "ورد المساء — الوظيفة الزروقية",
+          "file": "content/adhkar/al-masa.md"
+        }
       ],
       "draft": true
     },
@@ -81,23 +89,16 @@
       "file": "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md",
       "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
       "draft": true
-    }
-  ],
-  "adhkar": [
-    {
-      "id": "as-sabah",
-      "title": "ورد الصباح — الوظيفة الزروقية",
-      "file": "content/adhkar/as-sabah.md"
-    },
-    {
-      "id": "al-masa",
-      "title": "ورد المساء — الوظيفة الزروقية",
-      "file": "content/adhkar/al-masa.md"
     },
     {
       "id": "bad-as-salah",
+      "kind": "read",
       "title": "أذكار بعد الصلاة",
-      "file": "content/adhkar/bad-as-salah.md"
+      "subtitle": "مختارات من الوظيفة الزروقية",
+      "file": "content/adhkar/bad-as-salah.md",
+      "source": "مختارات من الوظيفة الزروقية",
+      "doneId": "bad-as-salah",
+      "draft": true
     }
   ],
   "books": [
