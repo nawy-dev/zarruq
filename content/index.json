@@ -24,16 +24,18 @@
       "kind": "read",
       "title": "حزب البحر",
       "subtitle": "للإمام أبي الحسن الشاذلي",
-      "file": "content/awrad/wazifat-zarruq-muqtam/04-hizb-al-bahr.md",
-      "source": "من طبعة المقطم",
+      "file": "content/awrad/hizb-al-bahr/hizb-al-bahr.md",
+      "source": "من أدعية الإمام الشاذلي",
       "draft": true
     },
     {
       "id": "hizb-al-barr",
-      "kind": "pending",
+      "kind": "read",
       "title": "حزب البر",
       "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
-      "status": "قيد التحويل"
+      "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
+      "source": "من أدعية الإمام الشاذلي",
+      "draft": true
     },
     {
       "id": "al-munajat-al-ataiyya",
