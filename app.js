@@ -227,7 +227,7 @@ async function vHome() {
   view.querySelectorAll("[data-go]").forEach(b =>
     b.addEventListener("click", () => go(b.dataset.go)));
   const cont = $("#continueCard");
-  if (cont) cont.addEventListener("click", () => go(readHash(last)));
+  if (cont) cont.addEventListener("click", () => go(last.hash || readHash(last)));
   window.scrollTo(0, 0);
 }
 
@@ -243,11 +243,16 @@ async function vAwrad() {
         <div class="t">${esc(a.title)}${a.status ? `<span class="badge">${esc(a.status)}</span>` : ""}</div>
         <div class="s">${esc(a.subtitle || "")}</div>
       </div>`;
+    const lib = (a.books || []).length ? `
+        <div class="lib-row"><span>في المكتبة:</span>${a.books.map(b =>
+          `<button class="lib-link" data-book="${b.id}">${esc(b.label)}</button>`).join('<span aria-hidden="true">·</span>')}</div>` : "";
     return `
-      <button class="card" data-i="${i}">
-        <div class="t">${esc(a.title)}${a.doneId && done.includes(a.doneId) ? '<span class="badge ready">أُتمّ اليوم</span>' : ""}</div>
-        <div class="s">${esc(a.subtitle || a.source || "")}</div>
-      </button>`;
+      <div class="card awrad-card">
+        <button class="awrad-open" data-i="${i}">
+          <span class="t">${esc(a.title)}${a.doneId && done.includes(a.doneId) ? '<span class="badge ready">أُتمّ اليوم</span>' : ""}</span>
+          <span class="s">${esc(a.subtitle || a.source || "")}</span>
+        </button>${lib}
+      </div>`;
   };
   const misbahaCard = `
       <button class="card" id="misbahaCard"><div class="t">المسبحة</div>
@@ -265,6 +270,8 @@ async function vAwrad() {
   const bind = () => {
     view.querySelectorAll("[data-i]").forEach(b =>
       b.addEventListener("click", () => go(readHash(readableList(idx).find(r => r.file === awrad[+b.dataset.i].file) || awrad[+b.dataset.i]))));
+    view.querySelectorAll("[data-book]").forEach(b =>
+      b.addEventListener("click", () => go("#/book/" + b.dataset.book)));
     const mc = $("#misbahaCard"); if (mc) mc.addEventListener("click", () => go("#/misbaha"));
   };
   bind();
@@ -274,10 +281,12 @@ async function vAwrad() {
 
 /* ---------- الكتب ---------- */
 let bookCat = "الكل", bookQuery = "";
-async function vBooks() {
+async function vBooks(focusId) {
   setNav("books");
   const idx = await loadIndex();
   const books = idx.books || [];
+  const focus = focusId ? books.find(b => String(b.id) === String(focusId)) : null;
+  if (focus) { bookCat = "الكل"; bookQuery = ""; }
   const cats = ["الكل", ...new Set(books.map(b => b.category))];
   const norm = normAr;
   function listHtml() {
@@ -287,13 +296,15 @@ async function vBooks() {
       (!q || norm(b.title + " " + b.author + " " + b.editor).includes(q)));
     if (!rows.length) return `<div class="empty-note">لا كتاب بهذا الاسم</div>`;
     return rows.map(b => `
-      <div class="card book-row ${b.status === "جاهز للقراءة" ? "clickable" : ""}" ${b.status === "جاهز للقراءة" ? 'data-ready="1" role="button"' : ""}>
+      <div class="card book-row clickable ${focus && b.id === focus.id ? "focused" : ""}" data-book-id="${b.id}" role="button">
         <div class="t">${esc(b.title)}
           <span class="badge ${b.status === "جاهز للقراءة" ? "ready" : ""}">${esc(b.status)}</span>
           ${b.hammadi ? '<span class="badge hammadi">تحقيق نزار حمادي</span>' : ""}
         </div>
         <div class="meta">${esc(b.author)}${b.editor && b.editor !== "—" ? " · " + esc(b.editor) : ""}
           <br>${esc(b.publisher || "")}${b.pages_label ? " · " + b.pages_label : (b.pages ? " · " + b.pages + " صفحة" : "")} · ${esc(b.category)}</div>
+        ${(b.awrad || []).length ? `<div class="lib-row"><span>نص الورد:</span>${b.awrad.map(w =>
+          `<button class="lib-link" data-wird="${esc(w.id)}">${esc(w.title)}</button>`).join('<span aria-hidden="true">·</span>')}</div>` : ""}
       </div>`).join("");
   }
   view.innerHTML = `<h2 class="page-title">الكتب</h2>
@@ -301,15 +312,229 @@ async function vBooks() {
     <div class="chips">${cats.map(c =>
       `<button class="chip ${c === bookCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
     <div id="bookList">${listHtml()}</div>`;
-  const bindBooks = () => view.querySelectorAll("[data-ready]").forEach(el =>
-    el.addEventListener("click", () => {
-      const w = readableList(idx).find(a => a.id === WAZIFA_ID); if (w) go(readHash(w));
-    }));
+  const bindBooks = () => {
+    view.querySelectorAll("[data-book-id]").forEach(el =>
+      el.addEventListener("click", () => go("#/book/" + el.dataset.bookId)));
+    view.querySelectorAll("[data-wird]").forEach(b =>
+      b.addEventListener("click", e => {
+        e.stopPropagation();
+        const w = readableList(idx).find(a => a.id === b.dataset.wird); if (w) go(readHash(w));
+      }));
+  };
   bindBooks();
+  if (focus) {
+    const el = view.querySelector(`[data-book-id="${focus.id}"]`);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+  } else window.scrollTo(0, 0);
   $("#bookSearch").addEventListener("input", e => { bookQuery = e.target.value; $("#bookList").innerHTML = listHtml(); bindBooks(); });
   view.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
     bookCat = b.dataset.cat; vBooks();
   }));
+}
+
+/* ---------- صفحة الكتاب وقارئه ---------- */
+/* تنقية عرض المتن: لا عبارات شغل داخلي ولا علامات شك أمام القارئ،
+   وقسم الحواشي بعنوانه الطبيعي «الهوامش». المتن نفسه لا يُمس. */
+function cleanBookMd(md) {
+  return md
+    .replace(/^#\s+[^\n]*\n/, "")
+    .replace(/^>\s*[^\n]*مسودة[^\n]*\n/gm, "")
+    .replace(/^##\s+حواشي المحقق[^\n]*$/m, "## الهوامش")
+    .replace(/\[؟\]/g, "");
+}
+function bookMetaLine(b) {
+  return [b.author,
+    b.editor && b.editor !== "—" ? b.editor : "",
+    b.publisher && b.publisher !== "غير ظاهر" ? b.publisher : "",
+    b.pages_label || (b.pages ? b.pages + " صفحة" : ""),
+    b.category].filter(Boolean).join(" · ");
+}
+async function vBook(id) {
+  setNav("books");
+  const idx = await loadIndex();
+  const b = (idx.books || []).find(x => String(x.id) === String(id));
+  if (!b) { go("#/books"); return; }
+  const reading = b.reading || null;
+  const pos = store.get("bookPos:" + b.id, null);
+  const startCh = reading && pos && reading.chapters[pos.ch] ? pos.ch : 0;
+  view.innerHTML = `
+    <div class="book-head">
+      <h1 class="book-name">${esc(reading && reading.title_vocalized ? reading.title_vocalized : b.title)}</h1>
+      <div class="home-orn" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="book-meta">${esc(bookMetaLine(b))}</p>
+      <p class="book-badges">
+        <span class="badge ${b.status === "جاهز للقراءة" ? "ready" : ""}">${esc(b.status)}</span>
+        ${b.hammadi ? '<span class="badge hammadi">تحقيق نزار حمادي</span>' : ""}
+      </p>
+    </div>
+    ${(b.awrad || []).length ? `<div class="card book-wird">
+      <div class="lib-row" style="border:0;margin:0;padding:0"><span>نص الورد:</span>${b.awrad.map(w =>
+        `<button class="lib-link" data-wird="${esc(w.id)}">${esc(w.title)}</button>`).join('<span aria-hidden="true">·</span>')}</div>
+    </div>` : ""}
+    ${reading ? `
+      <button class="book-start" id="bookStart">${pos ? "أكمل القراءة" : "ابدأ القراءة"}</button>
+      <h3 class="book-chapters-title">فصول الكتاب</h3>
+      <div class="book-chapters">
+        ${reading.chapters.map((c, i) => `
+          <button class="chapter-row ${pos && pos.ch === i ? "current" : ""}" data-ch="${i}">
+            <span class="ch-num">${i + 1}</span>
+            <span class="ch-title">${esc(c.title)}</span>
+            ${pos && pos.ch === i ? '<span class="badge ready">موضعك</span>' : ""}
+          </button>`).join("")}
+      </div>` : ""}`;
+  view.querySelectorAll("[data-wird]").forEach(btn =>
+    btn.addEventListener("click", () => {
+      const w = readableList(idx).find(a => a.id === btn.dataset.wird);
+      if (w) go(readHash(w));
+    }));
+  const start = $("#bookStart");
+  if (start) start.addEventListener("click", () => go(`#/book/${b.id}/${startCh}`));
+  view.querySelectorAll("[data-ch]").forEach(btn =>
+    btn.addEventListener("click", () => go(`#/book/${b.id}/${btn.dataset.ch}`)));
+  window.scrollTo(0, 0);
+}
+
+async function vBookReader(id, chIdx, params) {
+  setNav("books");
+  const idx = await loadIndex();
+  const b = (idx.books || []).find(x => String(x.id) === String(id));
+  if (!b || !b.reading) { go("#/book/" + id); return; }
+  const chapters = b.reading.chapters;
+  const ch = Math.min(Math.max(parseInt(chIdx || "0", 10) || 0, 0), chapters.length - 1);
+  const chapter = chapters[ch];
+  let md;
+  try { md = cleanBookMd(await loadMd(chapter.file)); }
+  catch { view.innerHTML = `<div class="empty-note">تعذّر فتح هذا الفصل</div>`; return; }
+  const savedPos = store.get("bookPos:" + b.id, null);
+  const restoreY = savedPos && savedPos.ch === ch ? (savedPos.y || 0) : 0;
+  store.set("lastRead", { file: chapter.file, title: b.title, hash: `#/book/${b.id}/${ch}` });
+  store.set("bookPos:" + b.id, { ch, y: restoreY });
+  const bookTitle = b.reading.title_vocalized || b.title;
+  view.innerHTML = `
+    <div class="reader-tools">
+      <button class="tool-btn" id="fontMinus" aria-label="تصغير الخط">أ−</button>
+      <button class="tool-btn" id="fontPlus" aria-label="تكبير الخط">أ+</button>
+      <span class="spacer"></span>
+      <button class="tool-btn" id="tocBtn">الفهرس</button>
+      <button class="tool-btn" id="searchBtn">بحث في الكتاب</button>
+    </div>
+    <div id="readerSearch" class="reader-search hidden">
+      <input class="search" id="rsInput" type="search" placeholder="ابحث في الكتاب كله…">
+      <button class="tool-btn" id="rsNext">التالي</button>
+    </div>
+    <div id="bookSearchResults"></div>
+    <div id="tocBox"></div>
+    <div class="reader-head">
+      <div class="src"><button class="lib-link" id="toBookPage">${esc(bookTitle)}</button></div>
+      <h1>${esc(chapter.title)}</h1>
+    </div>
+    <article class="reader" id="readerBody">${mdToHtml(md)}</article>
+    <div class="dhikr-nav">
+      ${ch > 0 ? `<button id="chPrev">› ${esc(chapters[ch-1].title)}</button>` : "<span></span>"}
+      ${ch < chapters.length - 1 ? `<button id="chNext" class="primary">${esc(chapters[ch+1].title)} ‹</button>` : "<span></span>"}
+    </div>`;
+  $("#toBookPage").addEventListener("click", () => go("#/book/" + b.id));
+  const cp = $("#chPrev"), cn = $("#chNext");
+  if (cp) cp.addEventListener("click", () => go(`#/book/${b.id}/${ch-1}`));
+  if (cn) cn.addEventListener("click", () => go(`#/book/${b.id}/${ch+1}`));
+  const body = $("#readerBody");
+  const heads = [...body.querySelectorAll("[data-toc]")];
+  heads.forEach((h, i) => h.id = "h" + i);
+  $("#tocBtn").addEventListener("click", () => {
+    const box = $("#tocBox");
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="toc"><h3>فصول الكتاب</h3>` +
+      chapters.map((c, i) =>
+        `<a href="javascript:void 0" data-ch="${i}" class="${i === ch ? "toc-current" : ""}">${esc(c.title)}</a>`).join("") +
+      (heads.length ? `<h3 style="margin-top:14px">في هذا الفصل</h3>` +
+        heads.map((h, i) =>
+          `<a href="javascript:void 0" data-h="${i}" class="${h.dataset.lvl === "3" ? "lvl3" : ""}">${esc(h.dataset.toc)}</a>`).join("") : "") +
+      "</div>";
+    box.querySelectorAll("[data-ch]").forEach(a =>
+      a.addEventListener("click", () => go(`#/book/${b.id}/${a.dataset.ch}`)));
+    box.querySelectorAll("[data-h]").forEach(a =>
+      a.addEventListener("click", () => heads[+a.dataset.h].scrollIntoView({ behavior: "smooth" })));
+  });
+  const setSize = d => {
+    const s = Math.min(34, Math.max(17, store.get("fontSize", 22) + d));
+    store.set("fontSize", s); applyFontSize();
+  };
+  $("#fontPlus").addEventListener("click", () => setSize(1));
+  $("#fontMinus").addEventListener("click", () => setSize(-1));
+  /* بحث في الكتاب كله: تمييز في الفصل الحالي ومواضع بقية الفصول */
+  let marks = [], markPos = -1;
+  const highlight = q => {
+    body.innerHTML = mdToHtml(md);
+    [...body.querySelectorAll("[data-toc]")].forEach((el, i) => el.id = "h" + i);
+    marks = []; markPos = -1;
+    if (!q || q.length < 2) return;
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.includes(q)) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const parts = node.nodeValue.split(q);
+      const frag = document.createDocumentFragment();
+      parts.forEach((p, i) => {
+        frag.appendChild(document.createTextNode(p));
+        if (i < parts.length - 1) {
+          const m = document.createElement("mark"); m.textContent = q;
+          frag.appendChild(m); marks.push(m);
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    }
+    if (marks.length) { markPos = 0; marks[0].scrollIntoView({ block: "center" }); }
+  };
+  $("#searchBtn").addEventListener("click", () => {
+    $("#readerSearch").classList.toggle("hidden");
+    $("#rsInput").focus();
+  });
+  let searchTimer = null;
+  $("#rsInput").addEventListener("input", e => {
+    const q = e.target.value.trim();
+    clearTimeout(searchTimer);
+    highlight(q);
+    const box = $("#bookSearchResults");
+    if (q.length < 2) { box.innerHTML = ""; return; }
+    searchTimer = setTimeout(async () => {
+      const hits = [];
+      for (let i = 0; i < chapters.length; i++) {
+        if (i === ch) continue;
+        try {
+          const text = cleanBookMd(await loadMd(chapters[i].file));
+          const n = text.split(q).length - 1;
+          if (n) hits.push([i, n]);
+        } catch {}
+      }
+      box.innerHTML = hits.length
+        ? `<div class="toc"><h3>مواضع أخرى في الكتاب</h3>` + hits.map(([i, n]) =>
+            `<a href="javascript:void 0" data-hit="${i}">${esc(chapters[i].title)} <span class="badge">${n}</span></a>`).join("") + "</div>"
+        : "";
+      box.querySelectorAll("[data-hit]").forEach(a =>
+        a.addEventListener("click", () =>
+          go(`#/book/${b.id}/${a.dataset.hit}?q=${encodeURIComponent(q)}`)));
+    }, 300);
+  });
+  $("#rsNext").addEventListener("click", () => {
+    if (!marks.length) return;
+    markPos = (markPos + 1) % marks.length;
+    marks[markPos].scrollIntoView({ block: "center" });
+  });
+  const q0 = params && params.get("q");
+  if (q0) {
+    $("#readerSearch").classList.remove("hidden");
+    $("#rsInput").value = q0;
+    highlight(q0);
+  } else {
+    requestAnimationFrame(() => window.scrollTo(0, restoreY));
+  }
+  if (scrollSaver) removeEventListener("scroll", scrollSaver);
+  scrollSaver = () => {
+    clearTimeout(scrollSaver._t);
+    scrollSaver._t = setTimeout(() =>
+      store.set("bookPos:" + b.id, { ch, y: window.scrollY }), 250);
+  };
+  addEventListener("scroll", scrollSaver, { passive: true });
 }
 
 /* ---------- الشيخ ---------- */
@@ -360,6 +585,7 @@ async function vReader(params) {
     </div>
     <article class="reader" id="readerBody">${mdToHtml(md)}</article>
     ${wirdId ? `<div class="wird-done"><button class="tool-btn" id="wirdDoneBtn"></button></div>` : ""}
+    <div id="readerLib"></div>
     <div id="readerNav"></div>`;
   if (wirdId) {
     const btn = $("#wirdDoneBtn");
@@ -380,6 +606,17 @@ async function vReader(params) {
     const list = readableList(idx);
     const i = list.findIndex(a => a.file === file);
     if (i < 0) return;
+    const libBooks = list[i].books || [];
+    if (libBooks.length) {
+      $("#readerLib").innerHTML = `<div class="reader-lib">
+        <h3>في المكتبة</h3>
+        ${libBooks.map(b => `<button class="reader-lib-link" data-book="${b.id}">
+          <span class="rl-label">${esc(b.label)}</span>
+          <span class="rl-title">${esc(b.title)}</span></button>`).join("")}
+      </div>`;
+      view.querySelectorAll("#readerLib [data-book]").forEach(b =>
+        b.addEventListener("click", () => go("#/book/" + b.dataset.book)));
+    }
     const prev = list[i-1], next = list[i+1];
     $("#readerNav").innerHTML = `<div class="dhikr-nav">
       ${prev ? `<button id="rPrev">› ${esc(prev.title)}</button>` : "<span></span>"}
@@ -593,7 +830,10 @@ async function route() {
       if (it) go(readHash(it)); else await vAwrad();
     }
     else if (parts[0] === "adhkar") await vAwrad();
-    else if (parts[0] === "books") await vBooks();
+    else if (parts[0] === "books") await vBooks(parts[1]);
+    else if (parts[0] === "book" && parts[2] !== undefined)
+      await vBookReader(parts[1], parts[2], new URLSearchParams(qs || ""));
+    else if (parts[0] === "book") await vBook(parts[1]);
     else if (parts[0] === "sheikh") await vSheikh();
     else if (parts[0] === "read") await vReader(new URLSearchParams(qs || ""));
     else await vHome();
