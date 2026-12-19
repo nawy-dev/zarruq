@@ -15,9 +15,11 @@
     في الفهرس إطلاقًا.
   - كل عنصر منتقى يُتحقق من وجود ملفه على القرص ومن وجود book.md في
     مجلده؛ إن غاب أحدهما تُخطّي العنصر مع تحذير مطبوع.
-  - أذكار الصباح والمساء (الوظيفة كاملة بصيغتيها، نصًا متصلًا) وأذكار
-    بعد الصلاة مداخل في التبويب نفسه، تُدخل فقط إن وُجدت ملفاتها في
-    content/adhkar/، وصفحة الشيخ فقط إن وُجد content/sheikh.md.
+  - أذكار الصباح والمساء (الوظيفة الزروقية) مدخل واحد بنص حمادي في
+    سفينة النجا كاملًا بحواشيه في نهاية النص، بلا صيغتي صبح/مساء
+    (أمر المستخدم 2026-12-19)؛ وأذكار بعد الصلاة مدخل في التبويب
+    نفسه من content/adhkar/، وصفحة الشيخ فقط إن وُجد
+    content/sheikh.md.
 
 التشغيل:  python3 tools/build-index.py
 مكتبة قياسية فقط.
@@ -41,21 +43,12 @@ OUTPUT = CONTENT / "index.json"
 AWRAD_CURATED = [
     {
         "id": "adhkar-as-sabah-wa-al-masa",
-        "kind": "wird",
-        "title": "أذكار الصباح والمساء",
-        "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، نصًا متصلًا للقراءة",
-        "forms": [
-            {
-                "id": "as-sabah",
-                "title": "ورد الصباح — الوظيفة الزروقية",
-                "file": "content/adhkar/as-sabah.md",
-            },
-            {
-                "id": "al-masa",
-                "title": "ورد المساء — الوظيفة الزروقية",
-                "file": "content/adhkar/al-masa.md",
-            },
-        ],
+        "kind": "read",
+        "title": "أذكار الصباح والمساء (الوظيفة الزروقية)",
+        "subtitle": "نص حمادي في سفينة النجا كاملًا بحواشيه",
+        "file": "content/awrad/safinat-an-naja/03-al-wazifa.md",
+        "source": "من سفينة النجا بعناية نزار حمادي، وحواشيه في نهاية النص",
+        "doneId": "adhkar-as-sabah-wa-al-masa",
         "draft": True,
     },
     {
@@ -128,15 +121,9 @@ AWRAD_CURATED = [
         "source": "من سفينة النجا بعناية نزار حمادي",
         "draft": True,
     },
-    {
-        "id": "al-wazifa-al-zarruqiyya",
-        "kind": "read",
-        "title": "الوظيفة الزروقية",
-        "subtitle": "المتن الموحد للقراءة",
-        "file": "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md",
-        "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
-        "draft": True,
-    },
+    # المتن الموحد (content/awrad/al-wazifa-al-zarruqiyya/) باقٍ في
+    # المشروع بمقابلته توثيقًا داخليًا، ولا يُعرض مدخلًا مستقلًا حتى
+    # لا يزدوج مع مدخل أذكار الصباح والمساء بنص حمادي (2026-12-19).
     {
         "id": "bad-as-salah",
         "kind": "read",
@@ -192,20 +179,6 @@ def build_awrad(awrad_books):
     for entry in AWRAD_CURATED:
         if entry.get("kind") == "pending":
             items.append(dict(entry))
-            continue
-        if entry.get("kind") == "wird":
-            forms = []
-            for form in entry.get("forms", []):
-                if (ROOT / form["file"]).is_file():
-                    forms.append(dict(form))
-                else:
-                    warn(f"تخطي صيغة «{form['title']}»: الملف غير موجود ({form['file']})")
-            if forms:
-                item = dict(entry)
-                item["forms"] = forms
-                items.append(item)
-            else:
-                warn(f"تخطي «{entry['title']}»: لا صيغة موجودة على القرص")
             continue
         rel = entry["file"]
         if any(marker in rel for marker in FORBIDDEN_MARKERS):

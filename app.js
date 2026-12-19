@@ -137,32 +137,29 @@ function readHash(item) {
     w: item.doneId || "" });
   return "#/read?" + q.toString();
 }
-/* مداخل تبويب «الأذكار والأوراد» القابلة للقراءة بترتيبها: صيغتا الوظيفة
-   ثم بقية المداخل، للتنقل السابق/التالي ولعلامة إتمام الورد. */
+/* مداخل تبويب «الأذكار والأوراد» القابلة للقراءة بترتيبها، للتنقل
+   السابق/التالي ولعلامة إتمام الورد. */
 function readableList(idx) {
-  const out = [];
-  for (const a of idx.awrad || []) {
-    if (a.kind === "wird") for (const f of a.forms || [])
-      out.push({ ...f, draft: a.draft, source: a.source || "", doneId: f.id });
-    else if (a.kind === "read" && a.file) out.push({ ...a, doneId: a.doneId || "" });
-  }
-  return out;
+  return (idx.awrad || []).filter(a => a.kind === "read" && a.file)
+    .map(a => ({ ...a, doneId: a.doneId || "" }));
 }
+const WAZIFA_ID = "adhkar-as-sabah-wa-al-masa";
 
 /* ---------- الرئيسية ---------- */
 async function vHome() {
   setNav("home");
   const idx = await loadIndex();
-  const hour = new Date().getHours();
-  const evening = hour >= 16 || hour < 4;
-  const dhikrId = evening ? "al-masa" : "as-sabah";
   const readable = readableList(idx);
-  const dhikr = readable.find(d => d.doneId === dhikrId) || readable[0];
+  const dhikr = readable.find(d => d.id === WAZIFA_ID) || readable[0];
   const doneTitles = {};
   readable.forEach(d => { if (d.doneId) doneTitles[d.doneId] = d.title; });
-  const wazifa = (idx.awrad || []).find(a => a.id === "al-wazifa-al-zarruqiyya");
-  const last = store.get("lastRead", null);
-  const done = store.get("done:"+todayKey(), []);
+  let last = store.get("lastRead", null);
+  if (last && (last.file === "content/adhkar/as-sabah.md" || last.file === "content/adhkar/al-masa.md"
+      || last.file === "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md")) last = dhikr;
+  // إتمام قديم بصيغة صبح/مساء يُحسب إتمامًا للمدخل الواحد
+  const doneRaw = store.get("done:"+todayKey(), []);
+  const done = [...new Set(doneRaw.map(id =>
+    (id === "as-sabah" || id === "al-masa") ? WAZIFA_ID : id))];
   const loc = store.get("location", null);
   let prayerStrip = "";
   if (loc && window.PrayerTimes) {
@@ -175,10 +172,9 @@ async function vHome() {
   view.innerHTML = `
     <p class="hijri">${esc(hijriToday())}</p>
     <div class="hero">
-      <div class="when">${evening ? "ورد المساء" : "ورد الصباح"}</div>
-      <div class="t">${dhikr ? esc(dhikr.title) : "الوظيفة الزروقية"}</div>
-      <div class="s">الوظيفة الزروقية كاملة بصيغة ${evening ? "المساء" : "الصباح"}</div>
-      <button class="go" id="heroGo">${done.includes(dhikrId) ? "أعد الورد" : "ابدأ الورد"}</button>
+      <div class="when">${dhikr ? esc(dhikr.title) : "أذكار الصباح والمساء (الوظيفة الزروقية)"}</div>
+      <div class="s">نص حمادي في سفينة النجا كاملًا بحواشيه</div>
+      <button class="go" id="heroGo">${done.includes(WAZIFA_ID) ? "أعد الورد" : "ابدأ الورد"}</button>
       ${done.length ? `<div class="today-done">أتممت اليوم: ${done.map(id=>esc(doneTitles[id]||id)).join("، ")}</div>` : ""}
     </div>
     ${prayerStrip}
@@ -187,7 +183,7 @@ async function vHome() {
       <div class="s">${esc(last.title)}</div></button>` : ""}
     <div class="grid2">
       <button class="tile wide" data-go="#/awrad"><span class="ic">☰</span>
-        <span class="t">الأذكار والأوراد</span><div class="s">الوظيفة صباحًا ومساءً، وحزب البحر وحزب البر والمناجاة</div></button>
+        <span class="t">الأذكار والأوراد</span><div class="s">أذكار الصباح والمساء (الوظيفة الزروقية)، وحزب البحر وحزب البر والمناجاة</div></button>
       <button class="tile" data-go="#/books"><span class="ic">▤</span>
         <span class="t">الكتب</span><div class="s">عقيدة وحديث وفقه وتصوف</div></button>
       <button class="tile" data-go="#/sheikh"><span class="ic">✦</span>
@@ -197,8 +193,7 @@ async function vHome() {
       <button class="tile" data-go="#/prayer"><span class="ic">☼</span>
         <span class="t">المواقيت</span><div class="s">مواقيت الصلاة والقبلة</div></button>
     </div>`;
-  $("#heroGo").addEventListener("click", () =>
-    go(dhikr ? readHash(dhikr) : readHash(wazifa)));
+  $("#heroGo").addEventListener("click", () => { if (dhikr) go(readHash(dhikr)); });
   view.querySelectorAll("[data-go]").forEach(b =>
     b.addEventListener("click", () => go(b.dataset.go)));
   const cont = $("#continueCard");
@@ -214,14 +209,6 @@ async function vAwrad() {
   const done = store.get("done:"+todayKey(), []);
   const cardHtml = (a, i) => {
     const draft = a.draft ? '<span class="badge draft">مسودة للمراجعة</span>' : "";
-    if (a.kind === "wird") return `
-      <div class="card">
-        <div class="t">${esc(a.title)}${draft}</div>
-        <div class="s">${esc(a.subtitle || "")}</div>
-        <div class="session-btns">
-          ${(a.forms || []).map(f => `<button class="tool-btn" data-wird="${esc(f.id)}">${f.id === "al-masa" ? "ورد المساء" : "ورد الصباح"}${done.includes(f.id) ? " ✓" : ""}</button>`).join("")}
-        </div>
-      </div>`;
     if (a.kind === "pending") return `
       <div class="card pending">
         <div class="t">${esc(a.title)}<span class="badge">${esc(a.status || "قيد الإعداد")}</span></div>
@@ -250,11 +237,6 @@ async function vAwrad() {
   const bind = () => {
     view.querySelectorAll("[data-i]").forEach(b =>
       b.addEventListener("click", () => go(readHash(readableList(idx).find(r => r.file === awrad[+b.dataset.i].file) || awrad[+b.dataset.i]))));
-    view.querySelectorAll("[data-wird]").forEach(b =>
-      b.addEventListener("click", () => {
-        const f = readableList(idx).find(r => r.doneId === b.dataset.wird);
-        if (f) go(readHash(f));
-      }));
     const mc = $("#misbahaCard"); if (mc) mc.addEventListener("click", () => go("#/misbaha"));
   };
   bind();
@@ -294,7 +276,7 @@ async function vBooks() {
     <div id="bookList">${listHtml()}</div>`;
   const bindBooks = () => view.querySelectorAll("[data-ready]").forEach(el =>
     el.addEventListener("click", () => {
-      const w = (idx.awrad||[]).find(a => a.id === "al-wazifa-al-zarruqiyya"); if (w) go(readHash(w));
+      const w = readableList(idx).find(a => a.id === WAZIFA_ID); if (w) go(readHash(w));
     }));
   bindBooks();
   $("#bookSearch").addEventListener("input", e => { bookQuery = e.target.value; $("#bookList").innerHTML = listHtml(); bindBooks(); });
@@ -577,7 +559,11 @@ async function route() {
     else if (parts[0] === "prayer") await vPrayer();
     else if (parts[0] === "awrad") await vAwrad();
     else if (parts[0] === "adhkar" && parts[1]) {
-      const it = readableList(await loadIndex()).find(r => r.doneId === parts[1]);
+      // روابط قديمة بصيغتي صبح/مساء تذهب لمدخل الوظيفة الواحد
+      const list = readableList(await loadIndex());
+      const it = (parts[1] === "as-sabah" || parts[1] === "al-masa")
+        ? list.find(r => r.id === WAZIFA_ID)
+        : list.find(r => r.doneId === parts[1] || r.id === parts[1]);
       if (it) go(readHash(it)); else await vAwrad();
     }
     else if (parts[0] === "adhkar") await vAwrad();

@@ -3,21 +3,12 @@
   "awrad": [
     {
       "id": "adhkar-as-sabah-wa-al-masa",
-      "kind": "wird",
-      "title": "أذكار الصباح والمساء",
-      "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، نصًا متصلًا للقراءة",
-      "forms": [
-        {
-          "id": "as-sabah",
-          "title": "ورد الصباح — الوظيفة الزروقية",
-          "file": "content/adhkar/as-sabah.md"
-        },
-        {
-          "id": "al-masa",
-          "title": "ورد المساء — الوظيفة الزروقية",
-          "file": "content/adhkar/al-masa.md"
-        }
-      ],
+      "kind": "read",
+      "title": "أذكار الصباح والمساء (الوظيفة الزروقية)",
+      "subtitle": "نص حمادي في سفينة النجا كاملًا بحواشيه",
+      "file": "content/awrad/safinat-an-naja/03-al-wazifa.md",
+      "source": "من سفينة النجا بعناية نزار حمادي، وحواشيه في نهاية النص",
+      "doneId": "adhkar-as-sabah-wa-al-masa",
       "draft": true
     },
     {
@@ -88,15 +79,6 @@
       "subtitle": "الوصايا الخمس",
       "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md",
       "source": "من سفينة النجا بعناية نزار حمادي",
-      "draft": true
-    },
-    {
-      "id": "al-wazifa-al-zarruqiyya",
-      "kind": "read",
-      "title": "الوظيفة الزروقية",
-      "subtitle": "المتن الموحد للقراءة",
-      "file": "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md",
-      "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
       "draft": true
     },
     {
