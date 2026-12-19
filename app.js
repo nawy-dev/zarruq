@@ -206,7 +206,6 @@ async function vHome() {
     <div class="wird-card">
       <div class="wird-label">ورد اليوم</div>
       <div class="wird-title">${dhikr ? esc(dhikr.title) : "أذكار الصباح والمساء (الوظيفة الزروقية)"}</div>
-      <div class="wird-sub">المصدر: سفينة النجا، تحقيق نزار حمادي</div>
       <button class="wird-go" id="heroGo">${done.includes(WAZIFA_ID) ? "أعد الورد" : "ابدأ الورد"}</button>
       ${done.length ? `<div class="today-done">أتممت اليوم: ${done.map(id=>esc(doneTitles[id]||id)).join("، ")}</div>` : ""}
     </div>
