@@ -215,9 +215,17 @@ def parse_inventory():
         book_id = int(match.group(1))
         try:
             pages_int = int(pages)
+            pages_label = f"{pages_int} صفحة"
         except ValueError:
-            warn(f"عدد صفحات غير رقمي للكتاب رقم {book_id}: {pages!r}")
-            pages_int = 0
+            # مخطوطات تُقاس بالصور: «43 صورة» — نحتفظ باللفظ كما في الجرد
+            m = re.match(r"^(\d+)\s+(.+)$", pages)
+            if m:
+                pages_int = int(m.group(1))
+                pages_label = pages
+            else:
+                warn(f"عدد صفحات غير رقمي للكتاب رقم {book_id}: {pages!r}")
+                pages_int = 0
+                pages_label = ""
         books.append(
             {
                 "id": book_id,
@@ -226,6 +234,7 @@ def parse_inventory():
                 "editor": editor,
                 "publisher": publisher,
                 "pages": pages_int,
+                "pages_label": pages_label,
                 "category": category,  # كما في الجرد حرفيًا
                 "hammadi": hammadi.replace("*", "").strip() == "نعم",
                 "status": book_status(book_id, priority),

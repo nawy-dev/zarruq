@@ -1,7 +1,19 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v2";
+const CACHE = "zarruq-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js",
-               "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
+               "manifest.webmanifest", "assets/icon.svg", "content/index.json",
+               "assets/fonts/scheherazade-new-400-arabic.woff2",
+               "assets/fonts/scheherazade-new-400-latin.woff2",
+               "assets/fonts/scheherazade-new-600-arabic.woff2",
+               "assets/fonts/scheherazade-new-600-latin.woff2",
+               "assets/fonts/scheherazade-new-700-arabic.woff2",
+               "assets/fonts/scheherazade-new-700-latin.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-400-latin.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-600-arabic.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-600-latin.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2",
+               "assets/fonts/ibm-plex-sans-arabic-700-latin.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {

@@ -287,7 +287,7 @@ async function vBooks() {
           ${b.hammadi ? '<span class="badge hammadi">تحقيق نزار حمادي</span>' : ""}
         </div>
         <div class="meta">${esc(b.author)}${b.editor && b.editor !== "—" ? " · " + esc(b.editor) : ""}
-          <br>${esc(b.publisher || "")}${b.pages ? " · " + b.pages + " صفحة" : ""} · ${esc(b.category)}</div>
+          <br>${esc(b.publisher || "")}${b.pages_label ? " · " + b.pages_label : (b.pages ? " · " + b.pages + " صفحة" : "")} · ${esc(b.category)}</div>
       </div>`).join("");
   }
   view.innerHTML = `<h2 class="page-title">الكتب</h2>
