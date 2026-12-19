@@ -5,9 +5,9 @@
       "id": "adhkar-as-sabah-wa-al-masa",
       "kind": "read",
       "title": "أذكار الصباح والمساء (الوظيفة الزروقية)",
-      "subtitle": "نص حمادي في سفينة النجا كاملًا بحواشيه",
+      "subtitle": "المصدر: سفينة النجا، تحقيق نزار حمادي",
       "file": "content/awrad/safinat-an-naja/03-al-wazifa.md",
-      "source": "من سفينة النجا بعناية نزار حمادي، وحواشيه في نهاية النص",
+      "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
       "doneId": "adhkar-as-sabah-wa-al-masa",
       "draft": true
     },
@@ -15,8 +15,8 @@
       "id": "amal-al-yawm-wa-al-layla",
       "kind": "pending",
       "title": "عمل اليوم والليلة",
-      "subtitle": "من كتب الشيخ أحمد زروق",
-      "status": "قيد الإعداد من كتبه"
+      "subtitle": "من كتبه",
+      "status": ""
     },
     {
       "id": "hizb-al-bahr",
@@ -24,7 +24,7 @@
       "title": "حزب البحر",
       "subtitle": "للإمام أبي الحسن الشاذلي",
       "file": "content/awrad/hizb-al-bahr/hizb-al-bahr.md",
-      "source": "من أدعية الإمام الشاذلي",
+      "source": "المصدر: أدعية الإمام الشاذلي",
       "draft": true
     },
     {
@@ -33,7 +33,7 @@
       "title": "حزب البر",
       "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
       "file": "content/awrad/hizb-al-barr/hizb-al-barr.md",
-      "source": "بعناية نزار حمادي، وحواشيه في نهاية النص",
+      "source": "المصدر: الحزب الكبير، تحقيق نزار حمادي",
       "draft": true
     },
     {
@@ -42,25 +42,25 @@
       "title": "ورد الإمام النووي",
       "subtitle": "للإمام يحيى بن شرف النووي",
       "file": "content/awrad/wird-al-imam-an-nawawi/wird-al-imam-an-nawawi.md",
-      "source": "من كتاب ورد الإمام النووي بمقدمة الشيخ البوطي، مكتبة الفارابي",
+      "source": "المصدر: ورد الإمام النووي، بمقدمة الشيخ البوطي، مكتبة الفارابي",
       "draft": true
     },
     {
       "id": "al-munajat-al-ataiyya",
       "kind": "read",
       "title": "المناجاة العطائية",
-      "subtitle": "لابن عطاء الله السكندري، كما أثبتها الشيخ زروق في شرحه عليها",
+      "subtitle": "لابن عطاء الله السكندري، كما أثبتها في شرحه عليها",
       "file": "content/awrad/al-munajat-al-ataiyya/al-munajat.md",
-      "source": "من شرح الشيخ زروق عليها بعناية نزار حمادي",
+      "source": "المصدر: شرح المناجاة العطائية، تحقيق نزار حمادي",
       "draft": true
     },
     {
       "id": "al-baiyya-fi-shamail",
       "kind": "read",
       "title": "البائية في الشمائل المحمدية",
-      "subtitle": "قصيدة الشيخ زروق في مدح النبي ﷺ",
+      "subtitle": "قصيدة في مدح النبي ﷺ",
       "file": "content/awrad/al-baiyya/al-baiyya.md",
-      "source": "بعناية نزار حمادي",
+      "source": "المصدر: البائية في الشمائل المحمدية، تحقيق نزار حمادي",
       "draft": true
     },
     {
@@ -69,7 +69,7 @@
       "title": "حفيظة الشيخ زروق",
       "subtitle": "",
       "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md",
-      "source": "من سفينة النجا بعناية نزار حمادي",
+      "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
       "draft": true
     },
     {
@@ -78,7 +78,7 @@
       "title": "رسالة الشيخ زروق",
       "subtitle": "الوصايا الخمس",
       "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md",
-      "source": "من سفينة النجا بعناية نزار حمادي",
+      "source": "المصدر: سفينة النجا، تحقيق نزار حمادي",
       "draft": true
     },
     {
@@ -87,7 +87,7 @@
       "title": "أذكار بعد الصلاة",
       "subtitle": "مختارات من الوظيفة الزروقية",
       "file": "content/adhkar/bad-as-salah.md",
-      "source": "مختارات من الوظيفة الزروقية",
+      "source": "المصدر: الوظيفة الزروقية",
       "doneId": "bad-as-salah",
       "draft": true
     }
@@ -103,7 +103,7 @@
       "pages_label": "379 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 2,
@@ -115,7 +115,7 @@
       "pages_label": "371 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 3,
@@ -127,7 +127,7 @@
       "pages_label": "175 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 4,
@@ -139,7 +139,7 @@
       "pages_label": "276 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 5,
@@ -151,7 +151,7 @@
       "pages_label": "261 صفحة",
       "category": "سيرة وتراجم",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 6,
@@ -163,7 +163,7 @@
       "pages_label": "400 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 7,
@@ -187,7 +187,7 @@
       "pages_label": "101 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 9,
@@ -199,7 +199,7 @@
       "pages_label": "148 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 10,
@@ -211,7 +211,7 @@
       "pages_label": "46 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 11,
@@ -223,7 +223,7 @@
       "pages_label": "163 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 12,
@@ -235,7 +235,7 @@
       "pages_label": "76 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 13,
@@ -247,7 +247,7 @@
       "pages_label": "36 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 14,
@@ -259,7 +259,7 @@
       "pages_label": "15 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 15,
@@ -271,7 +271,7 @@
       "pages_label": "28 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 16,
@@ -283,7 +283,7 @@
       "pages_label": "22 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 17,
@@ -295,7 +295,7 @@
       "pages_label": "85 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 18,
@@ -307,7 +307,7 @@
       "pages_label": "102 صفحة",
       "category": "عقيدة",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 19,
@@ -319,7 +319,7 @@
       "pages_label": "18 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 20,
@@ -331,7 +331,7 @@
       "pages_label": "20 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 21,
@@ -343,7 +343,7 @@
       "pages_label": "30 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 22,
@@ -355,7 +355,7 @@
       "pages_label": "108 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 23,
@@ -367,7 +367,7 @@
       "pages_label": "158 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 24,
@@ -379,7 +379,7 @@
       "pages_label": "98 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 25,
@@ -391,7 +391,7 @@
       "pages_label": "36 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 26,
@@ -403,7 +403,7 @@
       "pages_label": "44 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 27,
@@ -415,7 +415,7 @@
       "pages_label": "361 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 28,
@@ -427,7 +427,7 @@
       "pages_label": "130 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 29,
@@ -439,7 +439,7 @@
       "pages_label": "318 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 30,
@@ -451,7 +451,7 @@
       "pages_label": "173 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 31,
@@ -463,7 +463,7 @@
       "pages_label": "342 صفحة",
       "category": "فقه",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 32,
@@ -475,7 +475,7 @@
       "pages_label": "224 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 33,
@@ -487,7 +487,7 @@
       "pages_label": "226 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 34,
@@ -499,7 +499,7 @@
       "pages_label": "145 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 35,
@@ -511,7 +511,7 @@
       "pages_label": "52 صفحة",
       "category": "سيرة وتراجم",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 36,
@@ -523,7 +523,7 @@
       "pages_label": "358 صفحة",
       "category": "دراسات حديثة عن زروق",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 37,
@@ -535,7 +535,7 @@
       "pages_label": "132 صفحة",
       "category": "سيرة وتراجم",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 38,
@@ -547,7 +547,7 @@
       "pages_label": "104 صفحة",
       "category": "دراسات حديثة عن زروق",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 39,
@@ -559,7 +559,7 @@
       "pages_label": "13 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 40,
@@ -571,7 +571,7 @@
       "pages_label": "229 صفحة",
       "category": "عقيدة",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 41,
@@ -583,7 +583,7 @@
       "pages_label": "40 صفحة",
       "category": "حديث",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 42,
@@ -595,7 +595,7 @@
       "pages_label": "26 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 43,
@@ -607,7 +607,7 @@
       "pages_label": "132 صفحة",
       "category": "حديث",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 44,
@@ -619,7 +619,7 @@
       "pages_label": "24 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 45,
@@ -631,7 +631,7 @@
       "pages_label": "102 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 46,
@@ -643,7 +643,7 @@
       "pages_label": "6 صفحة",
       "category": "شمائل وشعر",
       "hammadi": true,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 47,
@@ -655,7 +655,7 @@
       "pages_label": "30 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 48,
@@ -667,7 +667,7 @@
       "pages_label": "36 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 49,
@@ -679,7 +679,7 @@
       "pages_label": "28 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 50,
@@ -691,7 +691,7 @@
       "pages_label": "46 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 51,
@@ -703,7 +703,7 @@
       "pages_label": "102 صفحة",
       "category": "عقيدة",
       "hammadi": true,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 52,
@@ -715,7 +715,7 @@
       "pages_label": "290 صفحة",
       "category": "تصوف / دراسات حديثة",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 53,
@@ -727,7 +727,7 @@
       "pages_label": "36 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 54,
@@ -739,7 +739,7 @@
       "pages_label": "175 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 55,
@@ -751,7 +751,7 @@
       "pages_label": "43 صورة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 56,
@@ -763,7 +763,7 @@
       "pages_label": "103 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 57,
@@ -775,7 +775,7 @@
       "pages_label": "51 صفحة",
       "category": "سيرة ومناقب",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 58,
@@ -787,7 +787,7 @@
       "pages_label": "139 صورة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 59,
@@ -799,7 +799,7 @@
       "pages_label": "41 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 60,
@@ -811,7 +811,7 @@
       "pages_label": "71 صفحة",
       "category": "فقه",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 61,
@@ -823,7 +823,7 @@
       "pages_label": "64 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 62,
@@ -835,7 +835,7 @@
       "pages_label": "1 صفحة",
       "category": "نظم",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 63,
@@ -847,7 +847,7 @@
       "pages_label": "831 صفحة",
       "category": "نحو ولغة",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 64,
@@ -859,7 +859,7 @@
       "pages_label": "1196 صفحة",
       "category": "فقه",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 65,
@@ -871,7 +871,7 @@
       "pages_label": "1622 صفحة",
       "category": "سيرة وتراجم",
       "hammadi": false,
-      "status": "مرجع"
+      "status": "في المكتبة"
     },
     {
       "id": 66,
@@ -883,7 +883,7 @@
       "pages_label": "34 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 67,
@@ -895,7 +895,7 @@
       "pages_label": "328 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 68,
@@ -907,7 +907,7 @@
       "pages_label": "454 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 69,
@@ -919,7 +919,7 @@
       "pages_label": "379 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 70,
@@ -931,7 +931,7 @@
       "pages_label": "90 صفحة",
       "category": "عقيدة",
       "hammadi": false,
-      "status": "قيد التحويل"
+      "status": "في المكتبة"
     },
     {
       "id": 71,
@@ -943,7 +943,7 @@
       "pages_label": "217 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 72,
@@ -955,7 +955,7 @@
       "pages_label": "150 صفحة",
       "category": "تصوف",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     },
     {
       "id": 73,
@@ -967,7 +967,7 @@
       "pages_label": "167 صفحة",
       "category": "أوراد وأحزاب",
       "hammadi": false,
-      "status": "للمقابلة"
+      "status": "في المكتبة"
     }
   ],
   "sheikh": {
