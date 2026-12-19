@@ -1,5 +1,6 @@
 // زروق — عامل خدمة: يخزن التطبيق ومحتواه للعمل دون إنترنت
-const CACHE = "zarruq-v20";
+const CACHE = "zarruq-v21";
+const BOOKS_CACHE = "zarruq-books-pdf"; // كتب حمّلها القارئ بنفسه؛ لا تُحذف بتحديث التطبيق
 const SHELL = ["./", "index.html", "fonts.css", "styles.css", "prayer.js", "app.js",
                "manifest.webmanifest", "assets/icon.svg", "content/index.json"];
 
@@ -22,7 +23,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== BOOKS_CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

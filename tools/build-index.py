@@ -217,6 +217,22 @@ BOOKS_READY = {
     },
 }
 
+# نموذج عرض PDF أونلاين/أوفلاين (تجربة محلية، بلا نشر جديد):
+# معرّف ملف Drive وحجمه بالبايت كما فُحصا 2026-12-19. لا يُضاف كتاب هنا
+# إلا بقرار المستخدم في المشاركة والحقوق؛ القائمة تجريبية عمدًا.
+BOOK_PDF = {
+    13: {"drive_id": "183XvohFuQ6DcTA69OckMzRkG0hbFAOB-", "size": 2828845},
+    46: {"drive_id": "1j1_lD8KmOPGAvPcb3s7yYwccRvIVou2v", "size": 145785},
+}
+
+
+def attach_pdf(books):
+    for book in books:
+        pdf = BOOK_PDF.get(book["id"])
+        if pdf:
+            book["pdf"] = dict(pdf)
+
+
 # مسارات ممنوعة من الفهرس إطلاقًا: جهاز الفروق، مقدمات المحققين، المراجع.
 FORBIDDEN_MARKERS = ("muqabala", "muqaddima", "content/reference/")
 
@@ -412,6 +428,7 @@ def main():
     awrad = build_awrad(awrad_books)
     books = parse_inventory()
     attach_reading(books)
+    attach_pdf(books)
     link_awrad_and_books(awrad, books)
     index = {
         "generated": date.today().isoformat(),

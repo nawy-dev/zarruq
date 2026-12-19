@@ -398,3 +398,12 @@ html[data-theme="dark"] .book-start{color:#10231b;box-shadow:none}
   .book-name{font-size:34px}
   .book-head{padding:36px 18px 26px;border-radius:120px 120px 24px 24px}
 }
+
+/* عرض الكتاب PDF وتحميله */
+.book-pdf{margin-top:14px}
+.book-pdf-row{display:flex;gap:10px;flex-wrap:wrap}
+.book-pdf-open{flex:1;min-width:150px;margin:0}
+.book-pdf-dl{flex:1;min-width:180px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+.book-pdf-dl:disabled{opacity:.6;cursor:wait}
+.book-pdf-note{margin:10px 2px 0;color:var(--muted);font-size:.92rem}
+.book-pdf-note a{color:var(--accent)}

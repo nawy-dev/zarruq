@@ -379,7 +379,11 @@
       "pages_label": "36 صفحة",
       "category": "تصوف",
       "hammadi": true,
-      "status": "في المكتبة"
+      "status": "في المكتبة",
+      "pdf": {
+        "drive_id": "183XvohFuQ6DcTA69OckMzRkG0hbFAOB-",
+        "size": 2828845
+      }
     },
     {
       "id": 14,
@@ -849,6 +853,10 @@
             "file": "content/books/al-baiyya-fi-shamail/al-baiyya.md"
           }
         ]
+      },
+      "pdf": {
+        "drive_id": "1j1_lD8KmOPGAvPcb3s7yYwccRvIVou2v",
+        "size": 145785
       },
       "awrad": [
         {

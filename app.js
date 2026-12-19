@@ -349,6 +349,84 @@ function bookMetaLine(b) {
     b.pages_label || (b.pages ? b.pages + " صفحة" : ""),
     b.category].filter(Boolean).join(" · ");
 }
+
+/* ---------- عرض الكتاب PDF أونلاين وتحميله أوفلاين (نموذج تجريبي) ----------
+   القراءة أونلاين من عارض Drive، والتحميل يحفظ الملف في Cache Storage
+   على جهاز القارئ وحده. ملحوظة تقنية: جلب ملف Drive برمجيًا قد يمنعه
+   المتصفح (CORS)؛ عندها نعرض رابط التحميل المباشر بديلًا صريحًا. */
+const BOOKS_CACHE = "zarruq-books-pdf";
+function fmtSize(bytes) {
+  if (!bytes) return "";
+  if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " كيلوبايت";
+  return (bytes / 1024 / 1024).toFixed(1).replace(/\.0$/, "") + " ميجابايت";
+}
+function pdfPreviewUrl(pdf) { return "https://drive.google.com/file/d/" + pdf.drive_id + "/preview"; }
+function pdfDownloadUrl(pdf) { return "https://drive.google.com/uc?id=" + pdf.drive_id + "&export=download"; }
+function pdfCacheKey(b) { return "book-pdf:" + b.id; }
+async function pdfCached(b) {
+  if (!("caches" in window)) return false;
+  try { const c = await caches.open(BOOKS_CACHE); return !!(await c.match(pdfCacheKey(b))); }
+  catch { return false; }
+}
+async function pdfOpen(b) {
+  if ("caches" in window) {
+    try {
+      const c = await caches.open(BOOKS_CACHE);
+      const hit = await c.match(pdfCacheKey(b));
+      if (hit) { window.open(URL.createObjectURL(await hit.blob()), "_blank"); return; }
+    } catch {}
+  }
+  window.open(pdfPreviewUrl(b.pdf), "_blank");
+}
+async function pdfDownload(b, btn, note) {
+  btn.disabled = true; btn.textContent = "جارٍ التحميل…";
+  try {
+    const res = await fetch(pdfDownloadUrl(b.pdf));
+    if (!res.ok) throw new Error(res.status);
+    const blob = await res.blob();
+    if (blob.type && !blob.type.includes("pdf") && blob.size < 100000) throw new Error("not-pdf");
+    const c = await caches.open(BOOKS_CACHE);
+    await c.put(pdfCacheKey(b), new Response(blob, { headers: { "Content-Type": "application/pdf" } }));
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    return true;
+  } catch {
+    note.innerHTML = 'تعذّر حفظه داخل التطبيق من مصدره الحالي. ' +
+      '<a href="' + pdfDownloadUrl(b.pdf) + '" target="_blank" rel="noopener">حمّله مباشرة إلى جهازك</a>';
+    btn.disabled = false; btn.textContent = "حمّله للقراءة دون إنترنت";
+    return false;
+  }
+}
+async function pdfDelete(b) {
+  try { const c = await caches.open(BOOKS_CACHE); await c.delete(pdfCacheKey(b)); } catch {}
+}
+function pdfSectionHtml(b) {
+  if (!b.pdf) return "";
+  return `<div class="card book-pdf" id="bookPdf">
+    <div class="book-pdf-row">
+      <button class="book-start book-pdf-open" id="pdfOpen">اقرأ الكتاب</button>
+      <button class="book-pdf-dl" id="pdfDl">حمّله للقراءة دون إنترنت</button>
+    </div>
+    <p class="book-pdf-note" id="pdfNote">حجم الملف ${fmtSize(b.pdf.size)}</p>
+  </div>`;
+}
+async function bindPdfSection(b) {
+  const box = $("#bookPdf"); if (!box) return;
+  const dl = $("#pdfDl"), note = $("#pdfNote");
+  const refresh = async () => {
+    if (await pdfCached(b)) {
+      dl.textContent = "محمّل على جهازك · احذفه";
+      dl.onclick = async () => { await pdfDelete(b); refresh(); };
+      note.textContent = "محمّل على جهازك (" + fmtSize(b.pdf.size) + ")، ويُفتح دون إنترنت.";
+    } else {
+      dl.textContent = "حمّله للقراءة دون إنترنت";
+      dl.onclick = async () => { if (await pdfDownload(b, dl, note)) refresh(); };
+      note.textContent = "حجم الملف " + fmtSize(b.pdf.size);
+    }
+  };
+  $("#pdfOpen").addEventListener("click", () => pdfOpen(b));
+  refresh();
+}
+
 async function vBook(id) {
   setNav("books");
   const idx = await loadIndex();
@@ -371,6 +449,7 @@ async function vBook(id) {
       <div class="lib-row" style="border:0;margin:0;padding:0"><span>نص الورد:</span>${b.awrad.map(w =>
         `<button class="lib-link" data-wird="${esc(w.id)}">${esc(w.title)}</button>`).join('<span aria-hidden="true">·</span>')}</div>
     </div>` : ""}
+    ${pdfSectionHtml(b)}
     ${reading ? `
       <button class="book-start" id="bookStart">${pos ? "أكمل القراءة" : "ابدأ القراءة"}</button>
       <h3 class="book-chapters-title">فصول الكتاب</h3>
@@ -391,6 +470,7 @@ async function vBook(id) {
   if (start) start.addEventListener("click", () => go(`#/book/${b.id}/${startCh}`));
   view.querySelectorAll("[data-ch]").forEach(btn =>
     btn.addEventListener("click", () => go(`#/book/${b.id}/${btn.dataset.ch}`)));
+  bindPdfSection(b);
   window.scrollTo(0, 0);
 }
 
