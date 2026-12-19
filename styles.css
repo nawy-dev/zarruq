@@ -210,3 +210,73 @@ html[data-theme="dark"] .dhikr-nav button.primary{color:#10231b}
 .wird-done{text-align:center; margin:6px 0 4px}
 .wird-done .tool-btn{font-size:16.5px; padding:11px 30px}
 .wird-done .tool-btn.is-done{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); font-weight:700}
+
+/* الرئيسية على نمط تطبيقات الأوراد */
+.home-head{text-align:center;padding:8px 0 20px}
+.home-orn{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:10px}
+.home-orn span{display:block;height:1px;width:64px;background:var(--gold);opacity:.65}
+.home-orn i{display:block;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.home-name{font-family:var(--font-naskh);font-size:52px;font-weight:700;line-height:1.35;margin:0;color:var(--accent)}
+html[data-theme="dark"] .home-name{color:var(--accent)}
+.home-hijri{margin:2px 0 0;color:var(--gold);font-weight:600;font-size:15.5px}
+.wird-card{
+  background:linear-gradient(165deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 78%,#000) 100%);
+  color:#f6f1e4;border-radius:26px;padding:28px 24px 26px;text-align:center;margin-bottom:16px;
+  box-shadow:0 10px 26px rgba(31,92,77,.20);
+}
+html[data-theme="dark"] .wird-card{background:linear-gradient(165deg,#24493b,#183126);color:#efe7d8;box-shadow:none}
+.wird-label{font-size:13.5px;font-weight:700;letter-spacing:.04em;color:#d9c48f}
+.wird-title{font-family:var(--font-naskh);font-size:31px;font-weight:700;line-height:1.7;margin:4px 0 2px}
+.wird-sub{font-size:14.5px;opacity:.85}
+.wird-go{
+  display:inline-block;margin-top:18px;background:#f6f1e4;color:#1f5c4d;border:0;font:inherit;
+  font-size:18px;font-weight:700;padding:12px 42px;border-radius:999px;cursor:pointer;
+}
+.wird-go:active{transform:scale(.97)}
+.wird-card .today-done{color:#cfe6d8}
+.home-prayer{
+  display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:inherit;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 20px;margin:0 0 16px;text-align:right;
+}
+.hp-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center}
+.hp-ic svg{width:24px;height:24px}
+.hp-main{flex:1;display:flex;flex-direction:column;line-height:1.55}
+.hp-label{font-size:13px;color:var(--muted);font-weight:600}
+.hp-val{font-size:19px;font-weight:700}
+.hp-city{color:var(--muted);font-size:14px}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.home-entry{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;cursor:pointer;
+  font:inherit;color:inherit;padding:20px 8px 16px;text-align:center;width:100%;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.home-entry:active{transform:scale(.97)}
+.he-ic{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.he-ic svg{width:29px;height:29px}
+.he-t{font-size:16.5px;font-weight:700;line-height:1.5}
+.he-s{font-size:12px;color:var(--muted);line-height:1.6}
+.home-continue{
+  display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:inherit;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;text-align:right;
+}
+.hc-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface2);color:var(--gold);
+  display:flex;align-items:center;justify-content:center}
+.hc-ic svg{width:24px;height:24px}
+.hc-main{flex:1;display:flex;flex-direction:column;line-height:1.55;min-width:0}
+.hc-label{font-size:13px;color:var(--muted);font-weight:600}
+.hc-title{font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-arrow{font-size:26px;color:var(--muted)}
+@media (max-width:520px){
+  .home-name{font-size:44px}
+  .wird-title{font-size:27px}
+  .home-grid{gap:9px}
+  .home-entry{padding:16px 4px 13px;border-radius:17px}
+  .he-ic{width:50px;height:50px}
+  .he-ic svg{width:26px;height:26px}
+  .he-t{font-size:14.5px}
+  .he-s{font-size:11px}
+}

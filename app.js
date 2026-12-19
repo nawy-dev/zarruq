@@ -146,6 +146,17 @@ function readableList(idx) {
 const WAZIFA_ID = "adhkar-as-sabah-wa-al-masa";
 
 /* ---------- الرئيسية ---------- */
+/* أيقونات مرسومة بسيطة (SVG) على نمط تطبيقات الأوراد */
+const ICONS = {
+  awrad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-1.8-1.5-4-2-7-2v15c3 0 5.2.5 7 2 1.8-1.5 4-2 7-2V3c-3 0-5.2.5-7 2z"/><path d="M12 5v15"/></svg>',
+  misbaha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="0.1 4.45" stroke-linecap="round" stroke-width="2.6"/><circle cx="12" cy="12" r="2.2"/></svg>',
+  prayer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>',
+  qibla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+  books: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h13v17H5z"/><path d="M8.5 3.5v17M5 7h3.5M5 17h3.5"/></svg>',
+  sheikh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.2L20 9l-4.2 3.8L17 18.5 12 15.8 7 18.5l1.2-5.7L4 9l5.8-.8z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  read: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+};
 async function vHome() {
   setNav("home");
   const idx = await loadIndex();
@@ -165,34 +176,45 @@ async function vHome() {
   if (loc && window.PrayerTimes) {
     const nx = PrayerTimes.nextPrayer(new Date(), loc.lat, loc.lng,
       -new Date().getTimezoneOffset()/60, store.get("method","ummalqura"), store.get("asrFactor",1));
-    if (nx) prayerStrip = `<button class="card prayer-strip" data-go="#/prayer">
-      <div class="t">${esc(nx.nameAr)} ${esc(nx.time)}</div>
-      <div class="s">${esc(loc.name||"")} · مواقيت الصلاة والقبلة</div></button>`;
+    if (nx) prayerStrip = `<button class="home-prayer" data-go="#/prayer">
+      <span class="hp-ic">${ICONS.clock}</span>
+      <span class="hp-main"><span class="hp-label">الصلاة التالية</span>
+      <span class="hp-val">${esc(nx.nameAr)} · ${esc(nx.time)}</span></span>
+      <span class="hp-city">${esc(loc.name||"")}</span></button>`;
   }
+  const entry = (goTo, icon, title, sub) => `
+      <button class="home-entry" data-go="${goTo}">
+        <span class="he-ic">${ICONS[icon]}</span>
+        <span class="he-t">${title}</span>
+        <span class="he-s">${sub}</span>
+      </button>`;
   view.innerHTML = `
-    <p class="hijri">${esc(hijriToday())}</p>
-    <div class="hero">
-      <div class="when">${dhikr ? esc(dhikr.title) : "أذكار الصباح والمساء (الوظيفة الزروقية)"}</div>
-      <div class="s">نص حمادي في سفينة النجا كاملًا بحواشيه</div>
-      <button class="go" id="heroGo">${done.includes(WAZIFA_ID) ? "أعد الورد" : "ابدأ الورد"}</button>
+    <div class="home-head">
+      <div class="home-orn" aria-hidden="true"><span></span><i></i><span></span></div>
+      <h1 class="home-name">زروق</h1>
+      <p class="home-hijri">${esc(hijriToday())}</p>
+    </div>
+    <div class="wird-card">
+      <div class="wird-label">ورد اليوم</div>
+      <div class="wird-title">${dhikr ? esc(dhikr.title) : "أذكار الصباح والمساء (الوظيفة الزروقية)"}</div>
+      <div class="wird-sub">نص حمادي في سفينة النجا كاملًا بحواشيه</div>
+      <button class="wird-go" id="heroGo">${done.includes(WAZIFA_ID) ? "أعد الورد" : "ابدأ الورد"}</button>
       ${done.length ? `<div class="today-done">أتممت اليوم: ${done.map(id=>esc(doneTitles[id]||id)).join("، ")}</div>` : ""}
     </div>
     ${prayerStrip}
-    ${last ? `<button class="card" id="continueCard">
-      <div class="t">أكمل القراءة</div>
-      <div class="s">${esc(last.title)}</div></button>` : ""}
-    <div class="grid2">
-      <button class="tile wide" data-go="#/awrad"><span class="ic">☰</span>
-        <span class="t">الأذكار والأوراد</span><div class="s">أذكار الصباح والمساء (الوظيفة الزروقية)، وحزب البحر وحزب البر والمناجاة</div></button>
-      <button class="tile" data-go="#/books"><span class="ic">▤</span>
-        <span class="t">الكتب</span><div class="s">عقيدة وحديث وفقه وتصوف</div></button>
-      <button class="tile" data-go="#/sheikh"><span class="ic">✦</span>
-        <span class="t">الشيخ</span><div class="s">ترجمة الشيخ وسنده</div></button>
-      <button class="tile" data-go="#/misbaha"><span class="ic">◍</span>
-        <span class="t">المسبحة</span><div class="s">عدّاد حر للذكر</div></button>
-      <button class="tile" data-go="#/prayer"><span class="ic">☼</span>
-        <span class="t">المواقيت</span><div class="s">مواقيت الصلاة والقبلة</div></button>
-    </div>`;
+    <div class="home-grid">
+      ${entry("#/awrad", "awrad", "الأذكار والأوراد", "الوظيفة والأحزاب والمناجاة")}
+      ${entry("#/misbaha", "misbaha", "المسبحة", "عدّاد حر للذكر")}
+      ${entry("#/prayer", "prayer", "مواقيت الصلاة", "بحساب محلي على جهازك")}
+      ${entry("#/prayer", "qibla", "القبلة", "اتجاه القبلة من موقعك")}
+      ${entry("#/books", "books", "الكتب", "مكتبة الشيخ مصنفة")}
+      ${entry("#/sheikh", "sheikh", "الشيخ", "ترجمته وسنده")}
+    </div>
+    ${last ? `<button class="home-continue" id="continueCard">
+      <span class="hc-ic">${ICONS.read}</span>
+      <span class="hc-main"><span class="hc-label">أكمل القراءة</span>
+      <span class="hc-title">${esc(last.title)}</span></span>
+      <span class="hc-arrow" aria-hidden="true">‹</span></button>` : ""}`;
   $("#heroGo").addEventListener("click", () => { if (dhikr) go(readHash(dhikr)); });
   view.querySelectorAll("[data-go]").forEach(b =>
     b.addEventListener("click", () => go(b.dataset.go)));
