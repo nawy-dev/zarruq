@@ -38,23 +38,23 @@ OUTPUT = CONTENT / "index.json"
 # ---------------------------------------------------------------------------
 AWRAD_CURATED = [
     {
-        "id": "al-wazifa-al-zarruqiyya",
-        "title": "الوظيفة الزروقية",
-        "subtitle": "المتن الموحد للقراءة",
-        "file": "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md",
-        "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
+        "id": "adhkar-as-sabah-wa-al-masa",
+        "kind": "session",
+        "title": "أذكار الصباح والمساء",
+        "subtitle": "الوظيفة الزروقية كاملة بصيغتيها، بعدّاد للتكرار",
+        "sessions": ["as-sabah", "al-masa"],
         "draft": True,
     },
     {
-        "id": "hafizat-ash-shaykh-zarruq",
-        "title": "حفيظة الشيخ زروق",
-        "subtitle": "",
-        "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md",
-        "source": "من سفينة النجا بعناية نزار حمادي",
-        "draft": True,
+        "id": "amal-al-yawm-wa-al-layla",
+        "kind": "pending",
+        "title": "عمل اليوم والليلة",
+        "subtitle": "من كتب الشيخ أحمد زروق",
+        "status": "قيد الإعداد من كتبه",
     },
     {
         "id": "hizb-al-bahr",
+        "kind": "read",
         "title": "حزب البحر",
         "subtitle": "للإمام أبي الحسن الشاذلي",
         "file": "content/awrad/wazifat-zarruq-muqtam/04-hizb-al-bahr.md",
@@ -62,11 +62,55 @@ AWRAD_CURATED = [
         "draft": True,
     },
     {
+        "id": "hizb-al-barr",
+        "kind": "pending",
+        "title": "حزب البر",
+        "subtitle": "للإمام أبي الحسن الشاذلي، وهو الحزب الكبير",
+        "status": "قيد التحويل",
+    },
+    {
+        "id": "al-munajat-al-ataiyya",
+        "kind": "read",
+        "title": "المناجاة العطائية",
+        "subtitle": "لابن عطاء الله السكندري، كما أثبتها الشيخ زروق في شرحه عليها",
+        "file": "content/awrad/al-munajat-al-ataiyya/al-munajat.md",
+        "source": "من شرح الشيخ زروق عليها بعناية نزار حمادي",
+        "draft": True,
+    },
+    {
+        "id": "al-baiyya-fi-shamail",
+        "kind": "read",
+        "title": "البائية في الشمائل المحمدية",
+        "subtitle": "قصيدة الشيخ زروق في مدح النبي ﷺ",
+        "file": "content/awrad/al-baiyya/al-baiyya.md",
+        "source": "بعناية نزار حمادي",
+        "draft": True,
+    },
+    {
+        "id": "hafizat-ash-shaykh-zarruq",
+        "kind": "read",
+        "title": "حفيظة الشيخ زروق",
+        "subtitle": "",
+        "file": "content/awrad/safinat-an-naja/04-hafizat-ash-shaykh-zarruq.md",
+        "source": "من سفينة النجا بعناية نزار حمادي",
+        "draft": True,
+    },
+    {
         "id": "risalat-ash-shaykh-zarruq",
+        "kind": "read",
         "title": "رسالة الشيخ زروق",
         "subtitle": "الوصايا الخمس",
         "file": "content/awrad/safinat-an-naja/02-risalat-ash-shaykh.md",
         "source": "من سفينة النجا بعناية نزار حمادي",
+        "draft": True,
+    },
+    {
+        "id": "al-wazifa-al-zarruqiyya",
+        "kind": "read",
+        "title": "الوظيفة الزروقية",
+        "subtitle": "المتن الموحد للقراءة",
+        "file": "content/awrad/al-wazifa-al-zarruqiyya/al-wazifa.md",
+        "source": "مقابلة على سفينة النجا بتحقيق نزار حمادي وطبعة المقطم ونص خشيم",
         "draft": True,
     },
 ]
@@ -75,12 +119,12 @@ AWRAD_CURATED = [
 ADHKAR_EXPECTED = [
     {
         "id": "as-sabah",
-        "title": "أذكار الصباح",
+        "title": "ورد الصباح — الوظيفة الزروقية",
         "candidates": ["as-sabah.md", "sabah.md", "morning.md", "adhkar-as-sabah.md"],
     },
     {
         "id": "al-masa",
-        "title": "أذكار المساء",
+        "title": "ورد المساء — الوظيفة الزروقية",
         "candidates": ["al-masa.md", "masa.md", "evening.md", "adhkar-al-masa.md"],
     },
     {
@@ -135,6 +179,9 @@ def build_awrad(awrad_books):
     """العناصر المنتقاة التي ملفاتها موجودة فعلًا ومجلدها له book.md."""
     items = []
     for entry in AWRAD_CURATED:
+        if entry.get("kind") in ("session", "pending"):
+            items.append(dict(entry))
+            continue
         rel = entry["file"]
         if any(marker in rel for marker in FORBIDDEN_MARKERS):
             warn(f"تخطي «{entry['title']}»: مسار ممنوع من الفهرس ({rel})")
@@ -260,7 +307,7 @@ def main():
     print(f"كُتب {OUTPUT.relative_to(ROOT)}")
     print(f"  مجلدات أوراد فيها book.md: {len(awrad_books)} "
           f"({', '.join(sorted(awrad_books))})")
-    print(f"  أوراد جاهزة للقراءة: {len(index['awrad'])}")
+    print(f"  مداخل تبويب الأوراد: {len(index['awrad'])}")
     print(f"  أذكار: {len(index['adhkar'])}")
     print(f"  كتب الجرد: {len(index['books'])}")
     print(f"  صفحة الشيخ: {'موجودة' if index['sheikh'] else 'غير موجودة بعد'}")
